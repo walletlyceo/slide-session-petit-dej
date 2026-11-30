@@ -93,9 +93,8 @@ window.SS_CONFIG = {
       { label: "Raté", poids: 22, gagnant: false },
       { label: "Brownie", poids: 10, gagnant: true },
       { label: "Soda", poids: 12, gagnant: true },
-      { label: "Raté", poids: 21, gagnant: false },
+      { label: "Raté", poids: 24, gagnant: false },
       { label: "Crêpe", poids: 6, gagnant: true },
-      { label: "Tasty Crousty", poids: 3, gagnant: true },
     ],
   },
 };
