@@ -635,7 +635,7 @@ button {
   transition: transform 5.2s cubic-bezier(0.12, 0.6, 0.08, 1);
 }
 
-.pointer {
+.wheel-zone .pointer {
   position: absolute;
   top: -6px;
   left: 50%;
