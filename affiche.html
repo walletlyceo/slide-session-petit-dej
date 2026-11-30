@@ -333,18 +333,18 @@
           </svg>`
         );
       const qr = new QRCodeStyling({
-        // 370 px = 98 mm à 96 ppp : même taille que la carte, et c'est du vectoriel (net à l'impression)
-        width: 370,
-        height: 370,
-        type: "svg",
+        // Image de 1480 px affichée sur 98 mm : ~380 ppp, net à l'impression
+        width: 1480,
+        height: 1480,
+        type: "canvas",
         data: window.SS_CONFIG.urlSite,
         margin: 0,
         qrOptions: { errorCorrectionLevel: "H" },
         image: croissant,
         imageOptions: { margin: 6, imageSize: 0.32, hideBackgroundDots: true },
         dotsOptions: {
-          type: "dots",
-          gradient: { type: "linear", rotation: Math.PI / 4, colorStops: [{ offset: 0, color: "#2456a8" }, { offset: 1, color: "#0e1a44" }] },
+          type: "rounded",
+          color: "#16306e",
         },
         cornersSquareOptions: { type: "extra-rounded", color: "#0e1a44" },
         cornersDotOptions: { type: "dot", color: "#2456a8" },
