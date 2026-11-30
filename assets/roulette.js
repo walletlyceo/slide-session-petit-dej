@@ -1,6 +1,6 @@
 (function () {
   const { C, store, escapeHtml, sendMail } = window.SS;
-  const lots = C.roulette.lots.filter((l) => l.poids > 0 || l.poids === 0);
+  const lots = C.roulette.lots;
   const n = lots.length;
   const seg = 360 / n;
   const cx = 200,
@@ -49,7 +49,7 @@
     const mid = a0 + seg / 2;
     const g = el("g", { transform: `rotate(${mid} ${cx} ${cy})` }, wheel);
     const tx = cx,
-      ty = cy - r * 0.58;
+      ty = cy - r * 0.67;
     const t = el(
       "text",
       {
@@ -60,7 +60,7 @@
         "dominant-baseline": "central",
         fill: fill === "#f5b83d" || fill === "#e8eefb" ? "#0e1a44" : "#ffffff",
         "font-family": "Anton, Impact, sans-serif",
-        "font-size": lot.label.length > 12 ? 17 : 20,
+        "font-size": lot.label.length > 11 ? 15 : lot.label.length > 8 ? 17 : 20,
         "letter-spacing": "0.5",
       },
       g
