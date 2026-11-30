@@ -1,36 +1,35 @@
-﻿# Petit-dÃ©j Slide Session
+﻿# Petit-déj Slide Session
 
-Site de commande en ligne du petit-dÃ©jeuner de l'asso Slide Session : menu, panier, commande livrÃ©e en salle, roulette Ã  gagner. 100 % gratuit (GitHub Pages + FormSubmit), aucun paiement en ligne.
+Site de commande en ligne du petit-déj de l'asso Slide Session (DA « Frozen ») : menu, panier, commande livrée en salle, roulette à gagner. 100 % gratuit (GitHub Pages + FormSubmit), aucun paiement en ligne.
 
 - Site : https://walletlyceo.github.io/slide-session-petit-dej/
-- Affiche A3 : https://walletlyceo.github.io/slide-session-petit-dej/affiche.html (bouton Â« Imprimer en A3 Â») ou `affiche-A3.pdf`
+- Affiche A3 : https://walletlyceo.github.io/slide-session-petit-dej/affiche.html (bouton « Imprimer en A3 ») ou `affiche-A3.pdf`
 
 ## Pages
 
-| Page | RÃ´le |
+| Page | Rôle |
 | --- | --- |
-| `index.html` | Menu, panier, formulaire (prÃ©nom, tÃ©lÃ©phone, mail de l'Ã©cole, salle) |
-| `merci.html` | Confirmation : Â« Votre commande sera prÃªte et livrÃ©e Ã  vous le plus vite possible Â» |
-| `roulette.html` | Roulette, dÃ©bloquÃ©e aprÃ¨s le clic sur le bouton Instagram, un tour par commande |
-| `affiche.html` | Affiche A3 avec QR code stylisÃ© vers le site |
+| `index.html` | Menu, panier, formulaire (prénom, téléphone, mail de l'école, salle) |
+| `merci.html` | Confirmation : « Votre commande sera prête et livrée à vous le plus vite possible » |
+| `roulette.html` | Roulette, débloquée après le clic sur le bouton Instagram, un tour par commande |
+| `affiche.html` | Affiche A3 avec QR code stylisé vers le site |
 
-## Tout se rÃ¨gle dans `assets/config.js`
+## Tout se règle dans `assets/config.js`
 
-Sur GitHub : ouvrir `assets/config.js`, cliquer sur le crayon, modifier, puis **Commit changes**. Le site se met Ã  jour en ~1 minute.
+Sur GitHub : ouvrir `assets/config.js`, cliquer sur le crayon, modifier, puis **Commit changes**. Le site se met à jour en ~1 minute.
 
-- **Menu et prix** : la liste `menu`. Article Ã©puisÃ© â†’ `dispo: false`.
+- **Menu et prix** : la liste `menu`. Article épuisé → `dispo: false`. L'article mis en avant en grand a `star: true`.
 - **Fermer les commandes** : `commandesOuvertes: false`.
-- **ProbabilitÃ©s de la roulette** : `roulette.lots`, champ `poids`. Si le total fait 100, chaque poids est un pourcentage (`poids: 12` = 12 %).
-- **Adresse qui reÃ§oit les commandes** : `emailCommandes`.
+- **Probabilités de la roulette** : `roulette.lots`, champ `poids`. Si le total fait 100, chaque poids est un pourcentage (`poids: 12` = 12 %).
+- **Adresse qui reçoit les commandes** : `emailCommandes`.
 
-## RÃ©ception des commandes
+## Réception des commandes
 
-Chaque commande arrive par mail (via [FormSubmit](https://formsubmit.co), gratuit et sans compte) avec le nÂ° de commande, la salle, le prÃ©nom, le tÃ©lÃ©phone, les articles et le total Ã  encaisser. Les gains de la roulette arrivent aussi par mail avec le nÂ° de commande.
+Chaque commande arrive par mail (via [FormSubmit](https://formsubmit.co), gratuit et sans compte) avec le n° de commande, la salle, le prénom, le téléphone, les articles et le total à encaisser. Les gains de la roulette arrivent aussi par mail avec le n° de commande.
 
-La toute premiÃ¨re fois, FormSubmit envoie un mail **Â« Activate Form Â»** : cliquer une fois sur le lien. Sans Ã§a, aucune commande n'est transmise.
+La toute première fois, FormSubmit envoie un mail **« Activate Form »** : cliquer une fois sur le lien (déjà fait). Sans ça, aucune commande n'est transmise.
 
 ## Limites connues
 
-- L'abonnement Instagram ne peut pas Ãªtre vÃ©rifiÃ© : le bouton ouvre Instagram puis dÃ©bloque la roulette.
-- Â« Un tour par commande Â» est mÃ©morisÃ© dans le navigateur du client : quelqu'un de motivÃ© peut rejouer en vidant ses donnÃ©es. Chaque gain arrive par mail avec son nÂ° de commande : un gain sans commande correspondante n'est pas Ã  livrer.
-
+- L'abonnement Instagram ne peut pas être vérifié : le bouton ouvre Instagram puis débloque la roulette.
+- « Un tour par commande » est mémorisé dans le navigateur du client : quelqu'un de motivé peut rejouer en vidant ses données. Chaque gain arrive par mail avec son n° de commande : un gain sans commande correspondante n'est pas à livrer.
