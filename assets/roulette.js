@@ -1,0 +1,195 @@
+(function () {
+  const { C, store, escapeHtml, sendMail } = window.SS;
+  const lots = C.roulette.lots.filter((l) => l.poids > 0 || l.poids === 0);
+  const n = lots.length;
+  const seg = 360 / n;
+  const cx = 200,
+    cy = 200,
+    r = 176;
+  const NS = "http://www.w3.org/2000/svg";
+  const $ = (s) => document.querySelector(s);
+
+  const order = store.get("ss_derniere_commande", null);
+  const INSTA_KEY = "ss_insta_ok";
+  const spunKey = order ? "ss_roulette_" + order.id : null;
+
+  // ---------- Dessin de la roue ----------
+  const palette = ["#2456a8", "#0e1a44", "#f5b83d", "#0e1a44"];
+  const point = (deg, rad) => {
+    const a = (deg * Math.PI) / 180;
+    return [cx + rad * Math.sin(a), cy - rad * Math.cos(a)];
+  };
+
+  function el(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  const rim = $("#rim");
+  el("circle", { cx, cy, r: 198, fill: "#f5b83d" }, rim);
+  el("circle", { cx, cy, r: 186, fill: "#0e1a44" }, rim);
+  const bulbs = el("g", {}, rim);
+  for (let i = 0; i < 24; i++) {
+    const [x, y] = point(i * 15, 192);
+    el("circle", { cx: x, cy: y, r: 4.2, class: "bulb" }, bulbs);
+  }
+
+  const wheel = $("#wheel");
+  lots.forEach((lot, i) => {
+    const a0 = i * seg,
+      a1 = (i + 1) * seg;
+    const [x0, y0] = point(a0, r);
+    const [x1, y1] = point(a1, r);
+    let fill = palette[i % palette.length];
+    if (!lot.gagnant) fill = "#e8eefb";
+    el("path", { d: `M${cx},${cy} L${x0},${y0} A${r},${r} 0 ${seg > 180 ? 1 : 0} 1 ${x1},${y1} Z`, fill, stroke: "#0e1a44", "stroke-width": 2 }, wheel);
+
+    const mid = a0 + seg / 2;
+    const g = el("g", { transform: `rotate(${mid} ${cx} ${cy})` }, wheel);
+    const tx = cx,
+      ty = cy - r * 0.58;
+    const t = el(
+      "text",
+      {
+        x: tx,
+        y: ty,
+        transform: `rotate(-90 ${tx} ${ty})`,
+        "text-anchor": "middle",
+        "dominant-baseline": "central",
+        fill: fill === "#f5b83d" || fill === "#e8eefb" ? "#0e1a44" : "#ffffff",
+        "font-family": "Anton, Impact, sans-serif",
+        "font-size": lot.label.length > 12 ? 17 : 20,
+        "letter-spacing": "0.5",
+      },
+      g
+    );
+    t.textContent = lot.label.toUpperCase();
+  });
+  el("circle", { cx, cy, r: 62, fill: "#0e1a44" }, wheel);
+
+  // ---------- Tirage pondéré (aléatoire cryptographique) ----------
+  function draw() {
+    const totalPoids = lots.reduce((s, l) => s + Math.max(0, l.poids), 0);
+    const buf = new Uint32Array(1);
+    crypto.getRandomValues(buf);
+    let x = (buf[0] / 2 ** 32) * totalPoids;
+    for (let i = 0; i < n; i++) {
+      x -= Math.max(0, lots[i].poids);
+      if (x < 0) return i;
+    }
+    return n - 1;
+  }
+
+  // ---------- Verrou Instagram ----------
+  const zone = $("#zone");
+  const spinBtn = $("#spinBtn");
+  const lockMsg = $("#lockMsg");
+  const gate = $("#gate");
+  $("#handle").textContent = C.instagramPseudo;
+  $("#instaBtn").href = C.instagram;
+
+  function unlock() {
+    gate.classList.add("done");
+    $("#gateText").innerHTML = "Merci pour l'abonnement à <strong>" + escapeHtml(C.instagramPseudo) + "</strong> ! La roulette est débloquée.";
+    $("#instaBtn").querySelector("span").textContent = "Voir le compte Instagram";
+    refresh();
+  }
+
+  function refresh() {
+    const instaOk = store.get(INSTA_KEY, false);
+    const already = spunKey ? store.get(spunKey, null) : null;
+    let msg = "";
+    let can = false;
+    if (!order) msg = "Passez d'abord une commande pour gagner un tour.";
+    else if (!instaOk) msg = "Roulette verrouillée : abonnez-vous d'abord.";
+    else if (already && C.roulette.unTourParCommande) msg = "Vous avez déjà joué pour la commande #" + order.id + ".";
+    else can = true;
+    zone.classList.toggle("locked", !can && !already);
+    spinBtn.disabled = !can;
+    lockMsg.textContent = msg;
+    lockMsg.hidden = !msg;
+    if (already) showResult(already, false);
+    if (!order) {
+      $("#gate").hidden = true;
+      $("#intro").innerHTML = 'Un tour par commande. <a href="./">Commander maintenant</a>';
+    }
+  }
+
+  $("#instaBtn").addEventListener("click", () => {
+    // On ne peut pas vérifier l'abonnement : on ouvre Instagram et on débloque.
+    store.set(INSTA_KEY, true);
+    setTimeout(unlock, 600);
+  });
+
+  if (store.get(INSTA_KEY, false)) unlock();
+  else refresh();
+
+  // ---------- Tour de roue ----------
+  let rotation = 0;
+  spinBtn.addEventListener("click", () => {
+    if (spinBtn.disabled) return;
+    spinBtn.disabled = true;
+    const i = draw();
+    const jitter = (Math.random() - 0.5) * seg * 0.7;
+    const target = 360 - (i * seg + seg / 2) + jitter;
+    const current = ((rotation % 360) + 360) % 360;
+    rotation += 360 * 6 + ((target - current + 360) % 360);
+    zone.classList.add("spinning");
+    wheel.style.transform = `rotate(${rotation}deg)`;
+
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(
+      () => {
+        zone.classList.remove("spinning");
+        const res = { label: lots[i].label, gagnant: !!lots[i].gagnant, date: new Date().toISOString() };
+        store.set(spunKey, res);
+        lockMsg.textContent = "Vous avez déjà joué pour la commande #" + order.id + ".";
+        lockMsg.hidden = false;
+        showResult(res, true);
+        if (res.gagnant) {
+          sendMail({
+            _subject: `🎡 Roulette : ${res.label} pour la commande ${order.id} · Salle ${order.salle}`,
+            "N° commande": order.id,
+            "Gain": res.label,
+            "Salle": order.salle + (order.pole ? " (" + order.pole + ")" : ""),
+            "Prénom": order.prenom,
+            "Téléphone": order.tel,
+            "Mail école": order.mail,
+          }).catch(() => {});
+        }
+      },
+      reduced ? 200 : 5400
+    );
+  });
+
+  function showResult(res, animate) {
+    const box = $("#result");
+    if (res.gagnant) {
+      box.className = "result show";
+      box.innerHTML = `<h2>Gagné : ${escapeHtml(res.label)}</h2><p>C'est offert ! On l'ajoute à votre livraison${order ? " (commande #" + escapeHtml(order.id) + ")" : ""}.</p>`;
+      if (animate) snow();
+    } else {
+      box.className = "result show perdu";
+      box.innerHTML = "<h2>Pas cette fois</h2><p>Retentez votre chance à votre prochaine commande.</p>";
+    }
+  }
+
+  function snow() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const host = $("#snow");
+    for (let k = 0; k < 70; k++) {
+      const s = document.createElement("span");
+      s.textContent = "❄";
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.fontSize = 10 + Math.random() * 18 + "px";
+      s.style.opacity = 0.5 + Math.random() * 0.5;
+      s.style.setProperty("--dx", (Math.random() - 0.5) * 120 + "px");
+      s.style.animationDuration = 2.5 + Math.random() * 2.5 + "s";
+      s.style.animationDelay = Math.random() * 0.8 + "s";
+      host.appendChild(s);
+    }
+    setTimeout(() => (host.innerHTML = ""), 6500);
+  }
+})();

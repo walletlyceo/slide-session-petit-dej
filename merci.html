@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Commande envoyée</title>
+    <meta name="theme-color" content="#0e1a44" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <div class="wrap">
+        <a class="wordmark" href="./">Slide Session<small>LE PETIT-DÉJ</small></a>
+
+        <div class="check" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5" /></svg>
+        </div>
+        <h1 class="headline" style="font-size: clamp(48px, 14vw, 80px)">Commande<br />envoyée</h1>
+        <p class="lede">Votre commande sera prête et livrée à vous le plus vite possible.</p>
+
+        <div class="card" id="orderCard" hidden>
+          <h3>Votre numéro de commande</h3>
+          <div class="code" id="code"></div>
+          <ul class="recap" id="recap"></ul>
+        </div>
+
+        <section class="teaser" aria-labelledby="teaserTitle">
+          <svg class="mini-wheel" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="48" fill="#f5b83d" />
+            <path d="M50 50L50 2A48 48 0 0 1 84 16Z" fill="#0e1a44" />
+            <path d="M50 50L84 16A48 48 0 0 1 98 50Z" fill="#fff" />
+            <path d="M50 50L98 50A48 48 0 0 1 84 84Z" fill="#0e1a44" />
+            <path d="M50 50L84 84A48 48 0 0 1 50 98Z" fill="#fff" />
+            <path d="M50 50L50 98A48 48 0 0 1 16 84Z" fill="#0e1a44" />
+            <path d="M50 50L16 84A48 48 0 0 1 2 50Z" fill="#fff" />
+            <path d="M50 50L2 50A48 48 0 0 1 16 16Z" fill="#0e1a44" />
+            <circle cx="50" cy="50" r="12" fill="#f5b83d" />
+          </svg>
+          <h2 id="teaserTitle">Tentez la roulette</h2>
+          <p>Un croissant, un café, une formule entière… Un tour offert avec votre commande.</p>
+          <a class="btn or" href="roulette.html">Tourner la roulette</a>
+        </section>
+
+        <a class="back" href="./">Retour au menu</a>
+      </div>
+    </main>
+
+    <script src="assets/config.js"></script>
+    <script src="assets/common.js"></script>
+    <script>
+      (function () {
+        const { store, euros, escapeHtml, C } = window.SS;
+        const order = store.get("ss_derniere_commande", null);
+        const code = new URLSearchParams(location.search).get("c");
+        if (!order || (code && order.id !== code)) return;
+        document.getElementById("orderCard").hidden = false;
+        document.getElementById("code").textContent = "#" + order.id;
+        let html = order.lignes
+          .map((l) => `<li><span>${l.q} × ${escapeHtml(l.nom)}</span>${C.afficherPrix ? `<span>${euros(l.prix * l.q)}</span>` : ""}</li>`)
+          .join("");
+        html += `<li><span>Livraison</span><span>Salle ${escapeHtml(order.salle)}</span></li>`;
+        if (C.afficherPrix) html += `<li class="total"><span>À régler à la livraison</span><span>${euros(order.total)}</span></li>`;
+        document.getElementById("recap").innerHTML = html;
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Roulette Slide Session</title>
+    <meta name="theme-color" content="#0e1a44" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <div class="wrap">
+        <a class="wordmark" href="./">Slide Session<small>LE PETIT-DÉJ</small></a>
+        <h1 class="headline" style="font-size: clamp(48px, 14vw, 80px)">La roulette<br /><span class="or">du petit-déj</span></h1>
+        <p class="lede" id="intro">Un tour par commande. Ce que vous gagnez arrive avec votre livraison.</p>
+
+        <div class="gate" id="gate">
+          <p id="gateText">Pour débloquer la roulette, abonnez-vous à <strong id="handle"></strong> sur Instagram.</p>
+          <a class="btn insta" id="instaBtn" href="#" target="_blank" rel="noopener">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none" /></svg>
+            <span>S'abonner sur Instagram</span>
+          </a>
+        </div>
+
+        <div class="wheel-zone locked" id="zone">
+          <svg class="pointer" viewBox="0 0 34 44" aria-hidden="true">
+            <path d="M17 44L2 14A15 15 0 1 1 32 14Z" fill="#f5b83d" stroke="#0e1a44" stroke-width="3" />
+            <circle cx="17" cy="14" r="5" fill="#0e1a44" />
+          </svg>
+          <svg viewBox="0 0 400 400" aria-hidden="true">
+            <g id="rim"></g>
+            <g id="wheel"></g>
+          </svg>
+          <button class="hub" id="spinBtn" type="button" disabled aria-describedby="lockMsg">Tourner</button>
+        </div>
+        <p class="lock-msg" id="lockMsg">Roulette verrouillée</p>
+
+        <div class="result" id="result" role="status" aria-live="polite"></div>
+
+        <a class="back" href="./">Retour au menu</a>
+      </div>
+    </main>
+    <div class="snow" id="snow" aria-hidden="true"></div>
+
+    <script src="assets/config.js"></script>
+    <script src="assets/common.js"></script>
+    <script src="assets/roulette.js"></script>
+  </body>
+</html>

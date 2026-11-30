@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Affiche petit-déj Slide Session</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;700;800&family=Kaushan+Script&display=swap" rel="stylesheet" />
+    <style>
+      /* Affiche A3 portrait (297 × 420 mm). Imprimer : Ctrl+P, A3, marges "Aucune", graphiques d'arrière-plan cochés. */
+      @page {
+        size: 297mm 420mm;
+        margin: 0;
+      }
+      :root {
+        --nuit: #0e1a44;
+        --royal: #2456a8;
+        --or: #f5b83d;
+        --neige: #f4f8ff;
+        --glacier: #a9c1ec;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        background: #5b6478;
+      }
+      .poster {
+        width: 297mm;
+        height: 420mm;
+        margin: 0 auto;
+        position: relative;
+        overflow: hidden;
+        color: #fff;
+        font-family: "Barlow", sans-serif;
+        background:
+          radial-gradient(ellipse 90% 55% at 80% 0%, rgba(58, 114, 207, 0.75), transparent 70%),
+          linear-gradient(175deg, #1a3c84 0%, var(--nuit) 55%);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      /* Montagnes enneigées en bas */
+      .peaks {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 120mm;
+      }
+      /* Traces de ski en diagonale */
+      .tracks {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.12;
+      }
+      .inner {
+        position: relative;
+        padding: 22mm 22mm 0;
+        height: 100%;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .wordmark {
+        font-family: "Kaushan Script", cursive;
+        color: var(--or);
+        font-size: 26mm;
+        line-height: 0.9;
+        transform: rotate(-7deg);
+        transform-origin: left bottom;
+        text-shadow: 1.2mm 1.2mm 0 var(--royal), -0.5mm -0.5mm 0 var(--royal), 0.5mm -0.5mm 0 var(--royal), -0.5mm 0.5mm 0 var(--royal);
+      }
+      .tag {
+        margin-top: 4mm;
+        padding: 3mm 6mm;
+        border: 0.8mm solid var(--or);
+        border-radius: 99px;
+        font-family: "Anton", sans-serif;
+        font-size: 7mm;
+        letter-spacing: 0.06em;
+        color: var(--or);
+      }
+      .title {
+        font-family: "Anton", sans-serif;
+        text-transform: uppercase;
+        font-weight: 400;
+        font-size: 40mm;
+        line-height: 0.88;
+        margin: 12mm 0 0;
+        letter-spacing: 0.005em;
+      }
+      .title span {
+        color: var(--or);
+      }
+      .sub {
+        font-size: 9.5mm;
+        font-weight: 700;
+        line-height: 1.15;
+        margin: 7mm 0 0;
+        max-width: 200mm;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 112mm 1fr;
+        gap: 14mm;
+        align-items: center;
+        margin-top: 11mm;
+      }
+      .qr-card {
+        position: relative;
+        width: 112mm;
+        height: 112mm;
+        padding: 7mm;
+        border-radius: 9mm;
+        background: #fff;
+        box-shadow: 0 0 0 2.5mm var(--or), 0 6mm 0 2.5mm rgba(0, 0, 0, 0.25);
+        transform: rotate(-3deg);
+      }
+      #qr,
+      #qr svg,
+      #qr canvas {
+        width: 98mm !important;
+        height: 98mm !important;
+        display: block;
+      }
+      .scan {
+        position: absolute;
+        left: 50%;
+        bottom: -7mm;
+        transform: translateX(-50%) rotate(3deg);
+        padding: 2.2mm 7mm;
+        border-radius: 99px;
+        background: var(--or);
+        color: var(--nuit);
+        font-family: "Anton", sans-serif;
+        font-size: 8mm;
+        white-space: nowrap;
+      }
+      .steps {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8mm;
+      }
+      .steps li {
+        display: grid;
+        grid-template-columns: 15mm 1fr;
+        gap: 5mm;
+        align-items: center;
+        font-size: 9.5mm;
+        font-weight: 800;
+        line-height: 1.05;
+      }
+      .steps b {
+        display: grid;
+        place-items: center;
+        width: 15mm;
+        height: 15mm;
+        border-radius: 50%;
+        background: var(--royal);
+        border: 0.8mm solid var(--glacier);
+        font-family: "Anton", sans-serif;
+        font-weight: 400;
+        font-size: 8mm;
+      }
+      .steps small {
+        display: block;
+        font-weight: 500;
+        font-size: 6mm;
+        color: var(--glacier);
+        margin-top: 1mm;
+      }
+      .bonus {
+        position: absolute;
+        left: 22mm;
+        right: 22mm;
+        bottom: 24mm;
+        display: flex;
+        align-items: center;
+        gap: 8mm;
+        padding: 7mm 9mm;
+        border-radius: 7mm;
+        background: var(--or);
+        color: var(--nuit);
+      }
+      .bonus svg {
+        flex: none;
+        width: 30mm;
+        height: 30mm;
+      }
+      .bonus h2 {
+        font-family: "Anton", sans-serif;
+        font-weight: 400;
+        text-transform: uppercase;
+        font-size: 13mm;
+        line-height: 0.95;
+        margin: 0;
+      }
+      .bonus p {
+        margin: 2mm 0 0;
+        font-size: 6.4mm;
+        font-weight: 700;
+      }
+      .foot {
+        position: absolute;
+        left: 22mm;
+        right: 22mm;
+        bottom: 9mm;
+        display: flex;
+        justify-content: space-between;
+        font-size: 6mm;
+        font-weight: 700;
+        color: var(--nuit);
+      }
+      @media screen {
+        body {
+          padding: 24px 0;
+        }
+        .poster {
+          box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+        .actions {
+          text-align: center;
+          margin: 0 0 16px;
+          font-family: "Barlow", sans-serif;
+        }
+        .actions button {
+          padding: 12px 22px;
+          border: 0;
+          border-radius: 12px;
+          background: var(--or);
+          color: var(--nuit);
+          font-weight: 800;
+          font-size: 16px;
+          cursor: pointer;
+        }
+      }
+      @media print {
+        body {
+          background: none;
+        }
+        .actions {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="actions"><button onclick="window.print()">Imprimer en A3</button></div>
+
+    <article class="poster">
+      <svg class="tracks" viewBox="0 0 297 420" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M250 -10 C 180 90, 290 150, 190 240 S 120 360, 40 430" fill="none" stroke="#fff" stroke-width="1.2" />
+        <path d="M258 -10 C 188 90, 298 150, 198 240 S 128 360, 48 430" fill="none" stroke="#fff" stroke-width="1.2" />
+      </svg>
+      <svg class="peaks" viewBox="0 0 297 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 70 L38 38 L58 52 L96 14 L132 48 L160 30 L205 68 L240 34 L297 62 L297 120 L0 120Z" fill="#2456a8" opacity="0.55" />
+        <path d="M0 92 L52 58 L84 78 L128 44 L170 80 L214 56 L258 82 L297 70 L297 120 L0 120Z" fill="#f4f8ff" />
+        <path d="M128 44 L116 53 L124 52 L130 58 L136 51 L142 54Z M52 58 L44 64 L51 63 L56 68 L60 63Z M214 56 L205 63 L212 62 L217 67 L222 62Z" fill="#a9c1ec" />
+      </svg>
+
+      <div class="inner">
+        <div class="top">
+          <div class="wordmark">Slide Session</div>
+          <div class="tag">PETIT-DÉJ DE L'ASSO</div>
+        </div>
+
+        <h1 class="title">Pas le temps<br />de passer<br /><span>au stand ?</span></h1>
+        <p class="sub">Commandez votre petit-déj depuis votre téléphone, on vous le livre en salle.</p>
+
+        <div class="row">
+          <div class="qr-card">
+            <div id="qr"></div>
+            <div class="scan">SCANNEZ-MOI</div>
+          </div>
+          <ol class="steps">
+            <li><b>1</b><span>Scannez<small>Le menu s'ouvre</small></span></li>
+            <li><b>2</b><span>Choisissez<small>Viennoiseries, boissons, formules</small></span></li>
+            <li><b>3</b><span>Indiquez votre salle<small>On vous l'apporte en cours</small></span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="bonus">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="48" fill="#0e1a44" />
+          <path d="M50 50L50 6A44 44 0 0 1 81 19Z" fill="#2456a8" />
+          <path d="M50 50L81 19A44 44 0 0 1 94 50Z" fill="#fff" />
+          <path d="M50 50L94 50A44 44 0 0 1 81 81Z" fill="#2456a8" />
+          <path d="M50 50L81 81A44 44 0 0 1 50 94Z" fill="#fff" />
+          <path d="M50 50L50 94A44 44 0 0 1 19 81Z" fill="#2456a8" />
+          <path d="M50 50L19 81A44 44 0 0 1 6 50Z" fill="#fff" />
+          <path d="M50 50L6 50A44 44 0 0 1 19 19Z" fill="#2456a8" />
+          <path d="M50 50L19 19A44 44 0 0 1 50 6Z" fill="#fff" />
+          <circle cx="50" cy="50" r="11" fill="#f5b83d" stroke="#0e1a44" stroke-width="3" />
+          <path d="M42 -2 L58 -2 L50 14Z" fill="#f5b83d" stroke="#0e1a44" stroke-width="3" />
+        </svg>
+        <div>
+          <h2>Une roulette à la clé</h2>
+          <p>Après votre commande, tentez de gagner un croissant, un café ou une formule.</p>
+        </div>
+      </div>
+      <div class="foot"><span>Insta @slide.session</span><span>Paiement à la livraison</span></div>
+    </article>
+
+    <script src="assets/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+    <script>
+      // Petit croissant dessiné au centre du QR code
+      const croissant =
+        "data:image/svg+xml;utf8," +
+        encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="48" fill="#f5b83d"/>
+            <g fill="#0e1a44">
+              <path d="M18 60 C16 46 26 38 34 42 L40 64 C30 70 20 68 18 60Z"/>
+              <path d="M82 60 C84 46 74 38 66 42 L60 64 C70 70 80 68 82 60Z"/>
+              <path d="M34 40 C38 30 46 28 50 28 C54 28 62 30 66 40 L58 66 C54 68 46 68 42 66Z"/>
+            </g>
+            <g stroke="#f5b83d" stroke-width="3" fill="none" stroke-linecap="round">
+              <path d="M43 36 L46 62"/><path d="M57 36 L54 62"/>
+              <path d="M30 48 L36 62"/><path d="M70 48 L64 62"/>
+            </g>
+          </svg>`
+        );
+      const qr = new QRCodeStyling({
+        // 370 px = 98 mm à 96 ppp : même taille que la carte, et c'est du vectoriel (net à l'impression)
+        width: 370,
+        height: 370,
+        type: "svg",
+        data: window.SS_CONFIG.urlSite,
+        margin: 0,
+        qrOptions: { errorCorrectionLevel: "H" },
+        image: croissant,
+        imageOptions: { margin: 6, imageSize: 0.32, hideBackgroundDots: true },
+        dotsOptions: {
+          type: "dots",
+          gradient: { type: "linear", rotation: Math.PI / 4, colorStops: [{ offset: 0, color: "#2456a8" }, { offset: 1, color: "#0e1a44" }] },
+        },
+        cornersSquareOptions: { type: "extra-rounded", color: "#0e1a44" },
+        cornersDotOptions: { type: "dot", color: "#2456a8" },
+        backgroundOptions: { color: "#ffffff" },
+      });
+      qr.append(document.getElementById("qr"));
+    </script>
+  </body>
+</html>

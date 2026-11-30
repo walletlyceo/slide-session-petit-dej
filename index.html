@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Petit-déj Slide Session</title>
+    <meta name="description" content="Commandez votre petit-déjeuner Slide Session, livré directement dans votre salle." />
+    <meta name="theme-color" content="#0e1a44" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap">
+        <a class="wordmark" href="./">Slide Session<small>LE PETIT-DÉJ</small></a>
+        <h1 class="headline">Le petit-déj<br /><span class="or">livré en salle</span></h1>
+        <p class="lede">Pas le temps de passer au stand ? Choisissez, commandez, on vous l'apporte en cours.</p>
+        <p class="ribbon" id="ribbon"></p>
+      </div>
+    </header>
+
+    <main class="sheet">
+      <div class="wrap" id="menu"></div>
+    </main>
+
+    <div class="cartbar" id="cartbar">
+      <button type="button" id="openCart">
+        <span><span class="count" id="cartCount">0</span>Voir ma commande</span>
+        <span id="cartTotal"></span>
+      </button>
+    </div>
+
+    <div class="drawer" id="drawer" aria-hidden="true">
+      <div class="drawer-bg" data-close></div>
+      <section class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+        <div class="wrap">
+          <div class="drawer-head">
+            <h2 id="drawerTitle">Ma commande</h2>
+            <button class="close" type="button" data-close aria-label="Fermer">✕</button>
+          </div>
+          <ul class="recap" id="recap"></ul>
+          <p class="note" id="note"></p>
+
+          <form id="orderForm" novalidate>
+            <div class="form-grid">
+              <div class="field half">
+                <label for="prenom">Prénom</label>
+                <input id="prenom" name="prenom" autocomplete="given-name" required />
+                <span class="err">Indiquez votre prénom.</span>
+              </div>
+              <div class="field half">
+                <label for="tel">Téléphone</label>
+                <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" required />
+                <span class="err">Numéro à 10 chiffres.</span>
+              </div>
+              <div class="field">
+                <label for="mail">Mail de l'école</label>
+                <input id="mail" name="mail" type="email" inputmode="email" autocomplete="email" placeholder="prenom.nom@edu.devinci.fr" required />
+                <span class="err" id="mailErr">Utilisez votre adresse mail de l'école.</span>
+              </div>
+              <div class="field half">
+                <label for="salle">Salle</label>
+                <input id="salle" name="salle" placeholder="ex. L204" required />
+                <span class="err">Indiquez votre salle.</span>
+              </div>
+              <div class="field half">
+                <label for="pole">Bâtiment, étage</label>
+                <input id="pole" name="pole" placeholder="ex. 2e étage" />
+              </div>
+              <div class="field">
+                <label for="commentaire">Commentaire <span class="hint">(facultatif)</span></label>
+                <textarea id="commentaire" name="commentaire" placeholder="Café allongé, sans sucre…"></textarea>
+              </div>
+              <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            </div>
+            <p class="form-error" id="formError" role="alert"></p>
+            <div style="margin-top: 18px">
+              <button class="btn or" type="submit" id="submitBtn">Envoyer ma commande</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <script src="assets/config.js"></script>
+    <script src="assets/common.js"></script>
+    <script src="assets/menu.js"></script>
+  </body>
+</html>
