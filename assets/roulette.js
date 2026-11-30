@@ -1,5 +1,5 @@
 (function () {
-  const { C, store, escapeHtml, sendMail } = window.SS;
+  const { C, store, escapeHtml, mettreEnFile, envoyerFile } = window.SS;
   const lots = C.roulette.lots;
   const n = lots.length;
   const seg = 360 / n;
@@ -10,7 +10,9 @@
   const $ = (s) => document.querySelector(s);
 
   const order = store.get("ss_derniere_commande", null);
-  const INSTA_KEY = "ss_insta_ok";
+  const INSTA_KEY = "ss_insta_ok_v2"; // v2 : l'ancien déblocage (au simple clic) ne compte plus
+  const PARTI_KEY = "ss_insta_parti";
+  const ABSENCE_MIN = 4000; // temps minimum passé hors de la page (sur Instagram) pour débloquer
   const spunKey = order ? "ss_roulette_" + order.id : null;
 
   // ---------- Dessin de la roue ----------
@@ -118,14 +120,45 @@
     }
   }
 
+  // On ne peut pas lire l'abonnement Instagram. On vérifie donc que le client
+  // a vraiment quitté la page pour Instagram, et qu'il y est resté quelques secondes.
+  let clique = false;
+  const gateText = $("#gateText");
+
   $("#instaBtn").addEventListener("click", () => {
-    // On ne peut pas vérifier l'abonnement : on ouvre Instagram et on débloque.
-    store.set(INSTA_KEY, true);
-    setTimeout(unlock, 600);
+    if (store.get(INSTA_KEY, false)) return;
+    clique = true;
+    store.remove(PARTI_KEY);
+    gateText.innerHTML =
+      "Abonnez-vous à <strong>" + escapeHtml(C.instagramPseudo) + "</strong>, puis revenez ici : la roulette se débloque à votre retour.";
   });
 
+  function depart() {
+    if (clique && !store.get(INSTA_KEY, false)) store.set(PARTI_KEY, Date.now());
+  }
+
+  function retour() {
+    const parti = store.get(PARTI_KEY, null);
+    if (!parti || store.get(INSTA_KEY, false) || document.hidden) return;
+    store.remove(PARTI_KEY);
+    if (Date.now() - parti >= ABSENCE_MIN) {
+      store.set(INSTA_KEY, true);
+      unlock();
+    } else {
+      gateText.innerHTML =
+        "Retour un peu rapide ! Abonnez-vous à <strong>" + escapeHtml(C.instagramPseudo) + "</strong> sur Instagram, puis revenez ici.";
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => (document.hidden ? depart() : retour()));
+  window.addEventListener("pagehide", depart); // Instagram ouvert dans le même onglet
+  window.addEventListener("pageshow", retour); // retour arrière depuis Instagram
+
   if (store.get(INSTA_KEY, false)) unlock();
-  else refresh();
+  else {
+    refresh();
+    retour();
+  }
 
   // ---------- Tour de roue ----------
   let rotation = 0;
@@ -150,7 +183,7 @@
         lockMsg.hidden = false;
         showResult(res, true);
         if (res.gagnant) {
-          sendMail({
+          mettreEnFile("gain-" + order.id, {
             _subject: `🎡 Roulette : ${res.label} pour la commande ${order.id} · Salle ${order.salle}`,
             "N° commande": order.id,
             "Gain": res.label,
@@ -158,7 +191,8 @@
             "Prénom": order.prenom,
             "Téléphone": order.tel,
             "Mail": order.mail || "—",
-          }).catch(() => {});
+          });
+          envoyerFile();
         }
       },
       reduced ? 200 : 5400

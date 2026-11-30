@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Commande envoyée</title>
+    <title>Commande validée</title>
     <meta name="theme-color" content="#cdd5e0" />
     <meta name="color-scheme" content="light only" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,9 +19,10 @@
         <div class="check" aria-hidden="true">
           <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5" /></svg>
         </div>
-        <h1 class="ice" data-split>Commande<br />envoyée</h1>
+        <h1 class="ice" data-split>Commande<br />validée</h1>
         <span class="icicles" aria-hidden="true"></span>
         <p class="lede">Votre commande sera prête et livrée à vous le plus vite possible.</p>
+        <p class="envoi" id="envoi" role="status" hidden></p>
 
         <div class="card ice-block" id="orderCard" hidden>
           <h3>Votre numéro de commande</h3>
@@ -66,6 +67,24 @@
         html += `<li><span>Livraison</span><span>Salle ${escapeHtml(order.salle)}</span></li>`;
         if (C.afficherPrix) html += `<li class="total"><span>À régler à la livraison</span><span>${euros(order.total)}</span></li>`;
         document.getElementById("recap").innerHTML = html;
+
+        // Suivi discret de l'envoi du mail à l'équipe (il part en arrière-plan)
+        const envoi = document.getElementById("envoi");
+        const id = "commande-" + order.id;
+        const textes = {
+          envoi: "Transmission à l'équipe…",
+          ok: "✓ Bien reçue par l'équipe",
+          erreur: "Connexion lente : on réessaie tout seul.",
+        };
+        function afficher(etat) {
+          envoi.hidden = false;
+          envoi.dataset.etat = etat;
+          envoi.textContent = textes[etat];
+        }
+        if (window.SS.etatEnvoi(id) === "attente") afficher("envoi");
+        window.addEventListener("ss:envoi", (e) => {
+          if (e.detail.id === id) afficher(e.detail.etat);
+        });
       })();
     </script>
   </body>

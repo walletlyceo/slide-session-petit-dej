@@ -1,5 +1,5 @@
 (function () {
-  const { C, store, euros, escapeHtml, newOrderId, allItems, sendMail } = window.SS;
+  const { C, store, euros, escapeHtml, newOrderId, allItems, mettreEnFile } = window.SS;
   const CART_KEY = "ss_panier";
   const byId = Object.fromEntries(allItems().map((i) => [i.id, i]));
 
@@ -308,17 +308,13 @@
     if (f) f.classList.remove("error");
   });
 
-  form.addEventListener("submit", async (e) => {
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
     const errBox = $("#formError");
     errBox.classList.remove("show");
     if (form._honey.value) return; // robot
     if (!C.commandesOuvertes || count() === 0) return;
     if (!validate()) return;
-
-    const btn = $("#submitBtn");
-    btn.disabled = true;
-    btn.textContent = "Envoi en cours…";
 
     const client = {
       prenom: form.prenom.value.trim(),
@@ -337,35 +333,24 @@
     };
     const heure = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
 
-    try {
-      const res = await sendMail({
-        _subject: `🥐 Commande ${order.id} · Salle ${order.salle} · ${order.prenom}`,
-        ...(order.mail ? { _replyto: order.mail } : {}),
-        "N° commande": order.id,
-        "Heure": heure,
-        "Salle": order.salle + (order.pole ? " (" + order.pole + ")" : ""),
-        "Prénom": order.prenom,
-        "Téléphone": order.tel,
-        "Mail": order.mail || "—",
-        "Articles": order.lignes.map((l) => `${l.q} × ${l.nom}`).join(" | "),
-        ...(C.afficherPrix ? { "Total à encaisser": euros(order.total) } : {}),
-        "Commentaire": order.commentaire || "—",
-      });
-      if (!res.ok) {
-        throw new Error("La commande en ligne n'est pas encore activée. Passez au stand, on s'occupe de vous !");
-      }
-      store.set("ss_client", client);
-      store.set("ss_derniere_commande", order);
-      store.remove(CART_KEY);
-      location.href = "merci.html?c=" + order.id;
-    } catch (err) {
-      errBox.textContent = err.message.startsWith("La commande")
-        ? err.message
-        : "La commande n'est pas partie (" + err.message + "). Vérifiez votre connexion et réessayez.";
-      errBox.classList.add("show");
-      btn.disabled = false;
-      btn.textContent = "Envoyer ma commande";
-    }
+    // Le mail part en arrière-plan depuis la page de confirmation : le client n'attend pas.
+    mettreEnFile("commande-" + order.id, {
+      _subject: `🥐 Commande ${order.id} · Salle ${order.salle} · ${order.prenom}`,
+      ...(order.mail ? { _replyto: order.mail } : {}),
+      "N° commande": order.id,
+      "Heure": heure,
+      "Salle": order.salle + (order.pole ? " (" + order.pole + ")" : ""),
+      "Prénom": order.prenom,
+      "Téléphone": order.tel,
+      "Mail": order.mail || "—",
+      "Articles": order.lignes.map((l) => `${l.q} × ${l.nom}`).join(" | "),
+      ...(C.afficherPrix ? { "Total à encaisser": euros(order.total) } : {}),
+      "Commentaire": order.commentaire || "—",
+    });
+    store.set("ss_client", client);
+    store.set("ss_derniere_commande", order);
+    store.remove(CART_KEY);
+    location.href = "merci.html?c=" + order.id;
   });
 
   renderMenu();

@@ -556,6 +556,39 @@ button {
   line-height: 1;
 }
 
+/* ---------- Suivi de l'envoi (page de confirmation) ---------- */
+.envoi {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--bleu-nuit);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.envoi[data-etat="envoi"]::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bleu);
+  animation: battement 1s ease-in-out infinite;
+}
+
+.envoi[data-etat="ok"] {
+  color: #1d6b3a;
+}
+
+@keyframes battement {
+  50% {
+    opacity: 0.25;
+  }
+}
+
 /* ---------- Bouton "En menu" sous la star ---------- */
 .star-menu {
   display: inline-flex;

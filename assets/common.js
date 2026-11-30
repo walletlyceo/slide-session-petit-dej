@@ -44,11 +44,13 @@
   }
 
   // Envoi gratuit par mail via FormSubmit (https://formsubmit.co)
+  // Format formulaire + keepalive : l'envoi continue même si le client change de page.
   async function sendMail(fields) {
     const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(C.emailCommandes), {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(Object.assign({ _template: "table", _captcha: "false" }, fields)),
+      headers: { Accept: "application/json" },
+      body: new URLSearchParams(Object.assign({ _template: "table", _captcha: "false" }, fields)),
+      keepalive: true,
     });
     let data = {};
     try {
@@ -62,10 +64,69 @@
     return { ok, needsActivation };
   }
 
+  // ---------- File d'envoi : le client n'attend jamais le mail ----------
+  // La commande est mise en file, le client voit tout de suite la confirmation,
+  // et le mail part en arrière-plan. En cas d'échec, on réessaie tout seul.
+  const FILE = "ss_file_envoi";
+  const REPRISE = 2 * 60 * 1000; // sans réponse au bout de 2 min (page quittée, erreur) : on renvoie
+  const PEREMPTION = 30 * 60 * 1000; // au-delà de 30 min, on abandonne (le petit-déj est passé)
+  const enVol = new Set();
+  let relance = null;
+
+  function majFile(fn) {
+    const f = fn(store.get(FILE, []));
+    store.set(FILE, f);
+    return f;
+  }
+
+  function signal(id, etat) {
+    window.dispatchEvent(new CustomEvent("ss:envoi", { detail: { id, etat } }));
+  }
+
+  function mettreEnFile(id, fields) {
+    majFile((f) => (f.some((x) => x.id === id) ? f : f.concat({ id, fields, cree: Date.now(), essai: 0, n: 0 })));
+  }
+
+  function etatEnvoi(id) {
+    return store.get(FILE, []).some((x) => x.id === id) ? "attente" : "ok";
+  }
+
+  function envoyerFile() {
+    const now = Date.now();
+    const f = majFile((f) => f.filter((x) => now - x.cree < PEREMPTION));
+    for (const item of f) {
+      if (enVol.has(item.id) || now - item.essai < REPRISE) continue;
+      enVol.add(item.id);
+      const fields = Object.assign({}, item.fields);
+      // un renvoi est signalé dans l'objet, au cas où le premier mail serait quand même arrivé
+      if (item.n > 0) fields._subject = "🔁 Renvoi · " + fields._subject;
+      majFile((f) => f.map((x) => (x.id === item.id ? Object.assign(x, { essai: now, n: x.n + 1 }) : x)));
+      signal(item.id, "envoi");
+      sendMail(fields)
+        .then((res) => {
+          if (!res.ok) throw new Error("non activé");
+          majFile((f) => f.filter((x) => x.id !== item.id));
+          signal(item.id, "ok");
+        })
+        .catch(() => {
+          // échec connu : on autorise une nouvelle tentative dans 15 s
+          majFile((f) => f.map((x) => (x.id === item.id ? Object.assign(x, { essai: 0 }) : x)));
+          signal(item.id, "erreur");
+          clearTimeout(relance);
+          relance = setTimeout(envoyerFile, 15000);
+        })
+        .finally(() => enVol.delete(item.id));
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", envoyerFile);
+  window.addEventListener("online", envoyerFile);
+
   // Découpe les titres glacés en lettres pour l'animation (lecteurs d'écran : texte entier via aria-label)
   function splitIce(root) {
     (root || document).querySelectorAll(".ice[data-split]:not(.split)").forEach((h) => {
-      h.setAttribute("aria-label", h.textContent.replace(/\s+/g, " ").trim());
+      const texte = Array.from(h.childNodes, (n) => (n.nodeType === 3 ? n.textContent : " ")).join("");
+      h.setAttribute("aria-label", texte.replace(/\s+/g, " ").trim());
       let i = 0;
       const frag = document.createDocumentFragment();
       h.childNodes.forEach((node) => {
@@ -97,5 +158,5 @@
   document.addEventListener("DOMContentLoaded", () => splitIce());
   setTimeout(() => document.documentElement.classList.remove("intro"), 2200);
 
-  window.SS = { C, store, euros, escapeHtml, newOrderId, allItems, sendMail, splitIce };
+  window.SS = { C, store, euros, escapeHtml, newOrderId, allItems, sendMail, mettreEnFile, envoyerFile, etatEnvoi, splitIce };
 })();
