@@ -157,7 +157,7 @@
             "Salle": order.salle + (order.pole ? " (" + order.pole + ")" : ""),
             "Prénom": order.prenom,
             "Téléphone": order.tel,
-            "Mail école": order.mail,
+            "Mail": order.mail || "—",
           }).catch(() => {});
         }
       },

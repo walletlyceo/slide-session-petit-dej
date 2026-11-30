@@ -18,7 +18,7 @@ Site de commande en ligne du petit-déj de l'asso Slide Session (DA « Frozen »
 
 Sur GitHub : ouvrir `assets/config.js`, cliquer sur le crayon, modifier, puis **Commit changes**. Le site se met à jour en ~1 minute.
 
-- **Menu et prix** : la liste `menu`. Article épuisé → `dispo: false`. L'article mis en avant en grand a `star: true`.
+- **Menu et prix** : la liste `menu`. Article épuisé → `dispo: false`. L'article mis en avant en grand a `star: true`. Un article avec `choix` (comme le Menu Tasty Crousty : boisson + dessert) ouvre une fenêtre où le client choisit avant d'ajouter ; ses choix apparaissent dans le mail de commande.
 - **Fermer les commandes** : `commandesOuvertes: false`.
 - **Probabilités de la roulette** : `roulette.lots`, champ `poids`. Si le total fait 100, chaque poids est un pourcentage (`poids: 12` = 12 %).
 - **Adresse qui reçoit les commandes** : `emailCommandes`.

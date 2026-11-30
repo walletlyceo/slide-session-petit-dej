@@ -19,9 +19,11 @@ window.SS_CONFIG = {
   instagram: "https://www.instagram.com/slide.session/",
   instagramPseudo: "@slide.session",
 
-  // Le mail saisi doit se terminer par ce domaine (ex. prenom.nom@edu.devinci.fr).
-  // Mettre "" pour accepter n'importe quelle adresse.
-  domaineEcole: "devinci.fr",
+  // Mail du client : false = facultatif, true = obligatoire.
+  mailObligatoire: false,
+  // Si rempli, le mail doit se terminer par ce domaine (ex. "devinci.fr").
+  // "" = n'importe quelle adresse acceptée.
+  domaineEcole: "",
 
   // false = le site affiche "Commandes fermées" et on ne peut plus commander.
   commandesOuvertes: true,
@@ -37,15 +39,33 @@ window.SS_CONFIG = {
   // MENU — pour retirer un article épuisé : dispo: false
   // ---------------------------------------------------------------
   // star: true = article mis en avant en grand en haut de la page ("La star du menu")
+  // starMenu = id du menu proposé sous la star ("En menu : …")
+  // choix = le client choisit une option par ligne avant d'ajouter (ex. menu boisson + dessert)
   menu: [
     {
-      categorie: "Le menu",
+      categorie: "Le menu Tasty",
       items: [
+        {
+          id: "menu-tasty",
+          nom: "Menu Tasty Crousty",
+          desc: "Tasty Crousty + 1 boisson + 1 dessert",
+          prix: 6.5,
+          dispo: true,
+          choix: {
+            Boisson: ["Soda", "Energy drink"],
+            Dessert: ["Cookie", "Brownie", "Crêpe"],
+          },
+        },
+      ],
+    },
+    {
+      categorie: "À la carte",
+      items: [
+        { id: "tasty", nom: "Tasty Crousty", desc: "", prix: 5.5, dispo: true, star: true, starMenu: "menu-tasty" },
         { id: "cookie", nom: "Cookie", desc: "", prix: 1.5, dispo: true },
         { id: "brownie", nom: "Brownie", desc: "", prix: 1.5, dispo: true },
         { id: "crepe", nom: "Crêpe", desc: "", prix: 1.5, dispo: true },
         { id: "crepes2", nom: "Les 2 crêpes", desc: "", prix: 2.0, dispo: true },
-        { id: "tasty", nom: "Tasty Crousty", desc: "", prix: 4.5, dispo: true, star: true },
         { id: "chips", nom: "Chips", desc: "", prix: 0.5, dispo: true },
       ],
     },

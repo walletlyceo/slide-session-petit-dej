@@ -6,6 +6,7 @@
     <title>Petit-déj Slide Session</title>
     <meta name="description" content="Commandez votre petit-déj Slide Session, livré directement dans votre salle." />
     <meta name="theme-color" content="#cdd5e0" />
+    <meta name="color-scheme" content="light only" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800&family=Bebas+Neue&family=Kaushan+Script&family=Luckiest+Guy&display=swap" rel="stylesheet" />
@@ -14,11 +15,13 @@
   <body>
     <header class="hero">
       <div class="wrap">
-        <a class="wordmark" href="./">Slide Session</a>
-        <h1 class="ice">Petit déj</h1>
+        <div class="hero-top">
+          <a class="wordmark" href="./">Slide Session</a>
+          <p class="ribbon" id="ribbon"></p>
+        </div>
+        <h1 class="ice" data-split>Petit déj</h1>
         <span class="icicles" aria-hidden="true"></span>
-        <p class="lede">Pas le temps de passer au stand ? Commandez ici, on vous l'apporte dans votre salle.</p>
-        <p class="ribbon" id="ribbon"></p>
+        <p class="lede">Pas le temps de passer au stand ? Commandez, on vous livre en salle.</p>
       </div>
     </header>
 
@@ -57,9 +60,9 @@
                 <span class="err">Numéro à 10 chiffres.</span>
               </div>
               <div class="field">
-                <label for="mail">Mail de l'école</label>
-                <input id="mail" name="mail" type="email" inputmode="email" autocomplete="email" placeholder="prenom.nom@edu.devinci.fr" required />
-                <span class="err" id="mailErr">Utilisez votre adresse mail de l'école.</span>
+                <label for="mail">Mail <span class="hint" id="mailHint">(facultatif)</span></label>
+                <input id="mail" name="mail" type="email" inputmode="email" autocomplete="email" placeholder="prenom.nom@exemple.fr" />
+                <span class="err" id="mailErr">Cette adresse mail n'est pas valide.</span>
               </div>
               <div class="field half">
                 <label for="salle">Salle</label>
@@ -81,6 +84,21 @@
               <button class="btn" type="submit" id="submitBtn">Envoyer ma commande</button>
             </div>
           </form>
+        </div>
+      </section>
+    </div>
+
+    <div class="drawer chooser" id="chooser" aria-hidden="true">
+      <div class="drawer-bg" data-close></div>
+      <section class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="chooserTitle">
+        <div class="wrap">
+          <div class="drawer-head">
+            <h2 id="chooserTitle"></h2>
+            <button class="close" type="button" data-close aria-label="Fermer">✕</button>
+          </div>
+          <p class="note" id="chooserDesc"></p>
+          <div id="chooserGroups"></div>
+          <button class="btn" type="button" id="chooserAdd">Ajouter</button>
         </div>
       </section>
     </div>

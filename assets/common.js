@@ -62,5 +62,40 @@
     return { ok, needsActivation };
   }
 
-  window.SS = { C, store, euros, escapeHtml, newOrderId, allItems, sendMail };
+  // Découpe les titres glacés en lettres pour l'animation (lecteurs d'écran : texte entier via aria-label)
+  function splitIce(root) {
+    (root || document).querySelectorAll(".ice[data-split]:not(.split)").forEach((h) => {
+      h.setAttribute("aria-label", h.textContent.replace(/\s+/g, " ").trim());
+      let i = 0;
+      const frag = document.createDocumentFragment();
+      h.childNodes.forEach((node) => {
+        if (node.nodeType !== 3) {
+          frag.appendChild(node.cloneNode(true));
+          return;
+        }
+        for (const ch of node.textContent) {
+          const s = document.createElement("span");
+          s.setAttribute("aria-hidden", "true");
+          if (ch === " ") {
+            s.className = "sp";
+            s.textContent = " ";
+          } else {
+            s.className = "l";
+            s.style.setProperty("--i", i++);
+            s.textContent = ch;
+          }
+          frag.appendChild(s);
+        }
+      });
+      h.replaceChildren(frag);
+      h.classList.add("split");
+    });
+  }
+
+  // Séquence d'arrivée : jouée une seule fois au chargement
+  document.documentElement.classList.add("intro");
+  document.addEventListener("DOMContentLoaded", () => splitIce());
+  setTimeout(() => document.documentElement.classList.remove("intro"), 2200);
+
+  window.SS = { C, store, euros, escapeHtml, newOrderId, allItems, sendMail, splitIce };
 })();
