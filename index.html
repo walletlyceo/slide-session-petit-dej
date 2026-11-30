@@ -4,19 +4,20 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Petit-déj Slide Session</title>
-    <meta name="description" content="Commandez votre petit-déjeuner Slide Session, livré directement dans votre salle." />
-    <meta name="theme-color" content="#0e1a44" />
+    <meta name="description" content="Commandez votre petit-déj Slide Session, livré directement dans votre salle." />
+    <meta name="theme-color" content="#cdd5e0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800&family=Bebas+Neue&family=Kaushan+Script&family=Luckiest+Guy&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="assets/style.css" />
   </head>
   <body>
-    <header class="masthead">
+    <header class="hero">
       <div class="wrap">
-        <a class="wordmark" href="./">Slide Session<small>LE PETIT-DÉJ</small></a>
-        <h1 class="headline">Le petit-déj<br /><span class="or">livré en salle</span></h1>
-        <p class="lede">Pas le temps de passer au stand ? Choisissez, commandez, on vous l'apporte en cours.</p>
+        <a class="wordmark" href="./">Slide Session</a>
+        <h1 class="ice">Petit déj</h1>
+        <span class="icicles" aria-hidden="true"></span>
+        <p class="lede">Pas le temps de passer au stand ? Commandez ici, on vous l'apporte dans votre salle.</p>
         <p class="ribbon" id="ribbon"></p>
       </div>
     </header>
@@ -26,7 +27,7 @@
     </main>
 
     <div class="cartbar" id="cartbar">
-      <button type="button" id="openCart">
+      <button class="btn" type="button" id="openCart">
         <span><span class="count" id="cartCount">0</span>Voir ma commande</span>
         <span id="cartTotal"></span>
       </button>
@@ -71,13 +72,13 @@
               </div>
               <div class="field">
                 <label for="commentaire">Commentaire <span class="hint">(facultatif)</span></label>
-                <textarea id="commentaire" name="commentaire" placeholder="Café allongé, sans sucre…"></textarea>
+                <textarea id="commentaire" name="commentaire" placeholder="Parfum du soda, garniture de la crêpe…"></textarea>
               </div>
               <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
             </div>
             <p class="form-error" id="formError" role="alert"></p>
             <div style="margin-top: 18px">
-              <button class="btn or" type="submit" id="submitBtn">Envoyer ma commande</button>
+              <button class="btn" type="submit" id="submitBtn">Envoyer ma commande</button>
             </div>
           </form>
         </div>

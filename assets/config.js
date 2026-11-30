@@ -36,37 +36,24 @@ window.SS_CONFIG = {
   // ---------------------------------------------------------------
   // MENU — pour retirer un article épuisé : dispo: false
   // ---------------------------------------------------------------
+  // star: true = article mis en avant en grand en haut de la page ("La star du menu")
   menu: [
     {
-      categorie: "Formules",
+      categorie: "Le menu",
       items: [
-        { id: "f-tirefesses", nom: "Formule Tire-fesses", desc: "1 viennoiserie au choix + 1 boisson chaude", prix: 2.0, dispo: true },
-        { id: "f-horspiste", nom: "Formule Hors-piste", desc: "2 viennoiseries + 1 jus d'orange + 1 boisson chaude", prix: 4.0, dispo: true },
+        { id: "cookie", nom: "Cookie", desc: "", prix: 1.5, dispo: true },
+        { id: "brownie", nom: "Brownie", desc: "", prix: 1.5, dispo: true },
+        { id: "crepe", nom: "Crêpe", desc: "", prix: 1.5, dispo: true },
+        { id: "crepes2", nom: "Les 2 crêpes", desc: "", prix: 2.0, dispo: true },
+        { id: "tasty", nom: "Tasty Crousty", desc: "", prix: 4.5, dispo: true, star: true },
+        { id: "chips", nom: "Chips", desc: "", prix: 0.5, dispo: true },
       ],
     },
     {
-      categorie: "Viennoiseries",
+      categorie: "Les boissons",
       items: [
-        { id: "v-croissant", nom: "Croissant", desc: "Pur beurre", prix: 1.0, dispo: true },
-        { id: "v-painchoc", nom: "Pain au chocolat", desc: "Pur beurre", prix: 1.0, dispo: true },
-        { id: "v-raisins", nom: "Pain aux raisins", desc: "", prix: 1.2, dispo: true },
-      ],
-    },
-    {
-      categorie: "Sucré",
-      items: [
-        { id: "s-pancakes", nom: "Pancakes ×2", desc: "Sirop d'érable", prix: 2.0, dispo: true },
-        { id: "s-crepe", nom: "Crêpe Nutella", desc: "", prix: 1.5, dispo: true },
-        { id: "s-cookie", nom: "Cookie", desc: "Pépites de chocolat", prix: 1.0, dispo: true },
-      ],
-    },
-    {
-      categorie: "Boissons",
-      items: [
-        { id: "b-cafe", nom: "Café", desc: "Court ou allongé, précisez en commentaire", prix: 1.0, dispo: true },
-        { id: "b-choco", nom: "Chocolat chaud", desc: "", prix: 1.5, dispo: true },
-        { id: "b-the", nom: "Thé", desc: "", prix: 1.0, dispo: true },
-        { id: "b-jus", nom: "Jus d'orange", desc: "", prix: 1.5, dispo: true },
+        { id: "soda", nom: "Soda", desc: "Précisez votre choix en commentaire", prix: 1.0, dispo: true },
+        { id: "energy", nom: "Energy drink", desc: "", prix: 1.5, dispo: true },
       ],
     },
   ],
@@ -81,14 +68,14 @@ window.SS_CONFIG = {
   roulette: {
     unTourParCommande: true,
     lots: [
-      { label: "Croissant", poids: 12, gagnant: true },
-      { label: "Café", poids: 12, gagnant: true },
+      { label: "Cookie", poids: 12, gagnant: true },
+      { label: "Chips", poids: 14, gagnant: true },
       { label: "Raté", poids: 22, gagnant: false },
-      { label: "Pain au choc", poids: 10, gagnant: true },
-      { label: "Jus d'orange", poids: 8, gagnant: true },
-      { label: "Raté", poids: 23, gagnant: false },
-      { label: "Choco chaud", poids: 10, gagnant: true },
-      { label: "Formule offerte", poids: 3, gagnant: true },
+      { label: "Brownie", poids: 10, gagnant: true },
+      { label: "Soda", poids: 12, gagnant: true },
+      { label: "Raté", poids: 21, gagnant: false },
+      { label: "Crêpe", poids: 6, gagnant: true },
+      { label: "Tasty Crousty", poids: 3, gagnant: true },
     ],
   },
 };

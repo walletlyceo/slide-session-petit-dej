@@ -14,7 +14,8 @@
   const spunKey = order ? "ss_roulette_" + order.id : null;
 
   // ---------- Dessin de la roue ----------
-  const palette = ["#2456a8", "#0e1a44", "#f5b83d", "#0e1a44"];
+  const palette = ["#1f4aa8", "#a9cdf2", "#12306f", "#78a9e4"];
+  const sombre = (c) => c === "#1f4aa8" || c === "#12306f";
   const point = (deg, rad) => {
     const a = (deg * Math.PI) / 180;
     return [cx + rad * Math.sin(a), cy - rad * Math.cos(a)];
@@ -28,8 +29,8 @@
   }
 
   const rim = $("#rim");
-  el("circle", { cx, cy, r: 198, fill: "#f5b83d" }, rim);
-  el("circle", { cx, cy, r: 186, fill: "#0e1a44" }, rim);
+  el("circle", { cx, cy, r: 198, fill: "#e9f2fc", stroke: "#12306f", "stroke-width": 3 }, rim);
+  el("circle", { cx, cy, r: 186, fill: "#12306f" }, rim);
   const bulbs = el("g", {}, rim);
   for (let i = 0; i < 24; i++) {
     const [x, y] = point(i * 15, 192);
@@ -43,8 +44,8 @@
     const [x0, y0] = point(a0, r);
     const [x1, y1] = point(a1, r);
     let fill = palette[i % palette.length];
-    if (!lot.gagnant) fill = "#e8eefb";
-    el("path", { d: `M${cx},${cy} L${x0},${y0} A${r},${r} 0 ${seg > 180 ? 1 : 0} 1 ${x1},${y1} Z`, fill, stroke: "#0e1a44", "stroke-width": 2 }, wheel);
+    if (!lot.gagnant) fill = "#eef3f9";
+    el("path", { d: `M${cx},${cy} L${x0},${y0} A${r},${r} 0 ${seg > 180 ? 1 : 0} 1 ${x1},${y1} Z`, fill, stroke: "#12306f", "stroke-width": 2 }, wheel);
 
     const mid = a0 + seg / 2;
     const g = el("g", { transform: `rotate(${mid} ${cx} ${cy})` }, wheel);
@@ -58,16 +59,16 @@
         transform: `rotate(-90 ${tx} ${ty})`,
         "text-anchor": "middle",
         "dominant-baseline": "central",
-        fill: fill === "#f5b83d" || fill === "#e8eefb" ? "#0e1a44" : "#ffffff",
-        "font-family": "Anton, Impact, sans-serif",
-        "font-size": lot.label.length > 11 ? 15 : lot.label.length > 8 ? 17 : 20,
-        "letter-spacing": "0.5",
+        fill: sombre(fill) ? "#ffffff" : "#12306f",
+        "font-family": "'Bebas Neue', 'Arial Narrow', sans-serif",
+        "font-size": lot.label.length > 11 ? 21 : lot.label.length > 8 ? 23 : 27,
+        "letter-spacing": "1",
       },
       g
     );
     t.textContent = lot.label.toUpperCase();
   });
-  el("circle", { cx, cy, r: 62, fill: "#0e1a44" }, wheel);
+  el("circle", { cx, cy, r: 62, fill: "#12306f" }, wheel);
 
   // ---------- Tirage pondéré (aléatoire cryptographique) ----------
   function draw() {
@@ -167,12 +168,12 @@
   function showResult(res, animate) {
     const box = $("#result");
     if (res.gagnant) {
-      box.className = "result show";
-      box.innerHTML = `<h2>Gagné : ${escapeHtml(res.label)}</h2><p>C'est offert ! On l'ajoute à votre livraison${order ? " (commande #" + escapeHtml(order.id) + ")" : ""}.</p>`;
+      box.className = "result show ice-block";
+      box.innerHTML = `<h2 class="ice">Gagné : ${escapeHtml(res.label)}</h2><p>C'est offert ! On l'ajoute à votre livraison${order ? " (commande #" + escapeHtml(order.id) + ")" : ""}.</p>`;
       if (animate) snow();
     } else {
       box.className = "result show perdu";
-      box.innerHTML = "<h2>Pas cette fois</h2><p>Retentez votre chance à votre prochaine commande.</p>";
+      box.innerHTML = '<h2 class="ice">Pas cette fois</h2><p>Retentez votre chance à votre prochaine commande.</p>';
     }
   }
 

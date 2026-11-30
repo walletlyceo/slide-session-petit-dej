@@ -16,36 +16,63 @@
   $("#note").textContent = C.afficherPrix ? C.noteLivraison : "";
   if (C.domaineEcole) $("#mailErr").textContent = "Utilisez votre mail de l'école (se terminant par " + C.domaineEcole + ").";
 
+  // "1,50 €" -> "1,50 €", "2,00 €" -> "2 €" (comme sur la carte papier)
+  const prixCourt = (n) => (Number.isInteger(n) ? n + " €" : euros(n));
+
+  function control(it) {
+    const q = cart[it.id] || 0;
+    const nom = escapeHtml(it.nom);
+    if (!it.dispo) return '<span class="badge-epuise">Épuisé</span>';
+    if (!C.commandesOuvertes) return "";
+    if (q === 0) return `<button class="add" type="button" data-add="${it.id}" aria-label="Ajouter ${nom}">+</button>`;
+    return `<span class="stepper">
+        <button type="button" data-minus="${it.id}" aria-label="Retirer un ${nom}">−</button>
+        <output aria-live="polite">${q}</output>
+        <button type="button" data-add="${it.id}" aria-label="Ajouter un ${nom}" ${q >= C.quantiteMax ? "disabled" : ""}>+</button>
+      </span>`;
+  }
+
   function renderMenu() {
     let html = "";
     if (!C.commandesOuvertes) {
       html += '<p class="closed">Les commandes en ligne sont fermées pour le moment. Passez nous voir au stand !</p>';
     }
+
+    const star = allItems().find((i) => i.star && i.dispo);
+    if (star) {
+      const q = cart[star.id] || 0;
+      html += `<section class="star" aria-label="La star du menu">
+          <div class="star-kicker">La star du menu</div>
+          <h2 class="ice">${escapeHtml(star.nom).replace(" ", "<br />")}</h2>
+          ${C.afficherPrix ? `<div class="bubble">${prixCourt(star.prix)}</div>` : ""}
+          ${
+            C.commandesOuvertes
+              ? `<div class="star-action">${
+                  q === 0
+                    ? `<button class="btn glace" type="button" data-add="${star.id}">Ajouter un ${escapeHtml(star.nom)}</button>`
+                    : `<div class="row" style="justify-content:center">${control(star)}</div>`
+                }</div>`
+              : ""
+          }
+        </section>`;
+    }
+
+    html += '<section class="board ice-block">';
     for (const cat of C.menu) {
-      html += `<section class="cat"><h2>${escapeHtml(cat.categorie)}</h2>`;
+      html += `<h2>${escapeHtml(cat.categorie)}</h2>`;
       for (const it of cat.items) {
-        const q = cart[it.id] || 0;
-        let control;
-        if (!it.dispo) control = '<span class="badge-epuise">Épuisé</span>';
-        else if (!C.commandesOuvertes) control = "";
-        else if (q === 0) control = `<button class="add" type="button" data-add="${it.id}" aria-label="Ajouter ${escapeHtml(it.nom)}">Ajouter</button>`;
-        else
-          control = `<span class="stepper">
-              <button type="button" data-minus="${it.id}" aria-label="Retirer un ${escapeHtml(it.nom)}">−</button>
-              <output aria-live="polite">${q}</output>
-              <button type="button" data-add="${it.id}" aria-label="Ajouter un ${escapeHtml(it.nom)}" ${q >= C.quantiteMax ? "disabled" : ""}>+</button>
-            </span>`;
-        html += `<div class="item${it.dispo ? "" : " epuise"}">
-            <div>
-              <div class="item-nom">${escapeHtml(it.nom)}</div>
-              ${it.desc ? `<div class="item-desc">${escapeHtml(it.desc)}</div>` : ""}
-              ${C.afficherPrix ? `<div class="item-prix">${euros(it.prix)}</div>` : ""}
+        html += `<div class="row${it.dispo ? "" : " epuise"}">
+            <div class="row-main">
+              <div class="row-line"><span>${escapeHtml(it.nom)}</span>${
+                C.afficherPrix ? `<span class="dots"></span><span>${prixCourt(it.prix)}</span>` : ""
+              }</div>
+              ${it.desc ? `<div class="row-desc">${escapeHtml(it.desc)}</div>` : ""}
             </div>
-            <div>${control}</div>
+            ${control(it)}
           </div>`;
       }
-      html += "</section>";
     }
+    html += "</section>";
     menuEl.innerHTML = html;
     renderCartBar();
   }

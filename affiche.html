@@ -6,7 +6,7 @@
     <title>Affiche petit-déj Slide Session</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;700;800&family=Kaushan+Script&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Bebas+Neue&family=Kaushan+Script&family=Luckiest+Guy&display=swap" rel="stylesheet" />
     <style>
       /* Affiche A3 portrait (297 × 420 mm). Imprimer : Ctrl+P, A3, marges "Aucune", graphiques d'arrière-plan cochés. */
       @page {
@@ -14,11 +14,12 @@
         margin: 0;
       }
       :root {
-        --nuit: #0e1a44;
-        --royal: #2456a8;
-        --or: #f5b83d;
-        --neige: #f4f8ff;
-        --glacier: #a9c1ec;
+        --bleu: #1f4aa8;
+        --bleu-nuit: #12306f;
+        --glace: #a9cdf2;
+        --or: #e8b04a;
+        --or-ombre: #7a4f17;
+        --veines: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.011 0.028' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 3.2 0 0 0 -1.75'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
       }
       * {
         box-sizing: border-box;
@@ -34,35 +35,32 @@
         margin: 0 auto;
         position: relative;
         overflow: hidden;
-        color: #fff;
+        color: var(--bleu-nuit);
         font-family: "Barlow", sans-serif;
-        background:
-          radial-gradient(ellipse 90% 55% at 80% 0%, rgba(58, 114, 207, 0.75), transparent 70%),
-          linear-gradient(175deg, #1a3c84 0%, var(--nuit) 55%);
+        background-color: #cdd5e0;
+        background-image:
+          radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 0.5mm, transparent 0.7mm),
+          radial-gradient(circle, rgba(255, 255, 255, 0.7) 0 0.35mm, transparent 0.5mm),
+          radial-gradient(ellipse 110% 55% at 50% 0%, rgba(255, 255, 255, 0.9), transparent 70%),
+          linear-gradient(180deg, #e6ebf2 0%, #c4cdda 55%, #b3becd 100%);
+        background-size: 38mm 38mm, 23mm 23mm, 100% 100%, 100% 100%;
+        background-position: 0 0, 11mm 15mm, 0 0, 0 0;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      /* Montagnes enneigées en bas */
+      /* Montagnes enneigées */
       .peaks {
         position: absolute;
         left: 0;
         right: 0;
-        bottom: 0;
+        top: 118mm;
         width: 100%;
-        height: 120mm;
-      }
-      /* Traces de ski en diagonale */
-      .tracks {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        opacity: 0.12;
+        height: 90mm;
+        opacity: 0.55;
       }
       .inner {
         position: relative;
-        padding: 22mm 22mm 0;
-        height: 100%;
+        padding: 20mm 22mm 0;
       }
       .top {
         display: flex;
@@ -72,76 +70,111 @@
       .wordmark {
         font-family: "Kaushan Script", cursive;
         color: var(--or);
-        font-size: 26mm;
+        font-size: 22mm;
         line-height: 0.9;
         transform: rotate(-7deg);
         transform-origin: left bottom;
-        text-shadow: 1.2mm 1.2mm 0 var(--royal), -0.5mm -0.5mm 0 var(--royal), 0.5mm -0.5mm 0 var(--royal), -0.5mm 0.5mm 0 var(--royal);
+        text-shadow: 0.9mm 0.9mm 0 var(--or-ombre), -0.4mm -0.4mm 0 var(--or-ombre), 0.4mm -0.4mm 0 var(--or-ombre), -0.4mm 0.4mm 0 var(--or-ombre);
       }
       .tag {
-        margin-top: 4mm;
-        padding: 3mm 6mm;
-        border: 0.8mm solid var(--or);
+        margin-top: 3mm;
+        padding: 2.5mm 6mm;
         border-radius: 99px;
-        font-family: "Anton", sans-serif;
-        font-size: 7mm;
-        letter-spacing: 0.06em;
-        color: var(--or);
+        background: rgba(255, 255, 255, 0.75);
+        border: 0.6mm solid #fff;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 9mm;
+        letter-spacing: 0.08em;
+        color: var(--bleu);
+      }
+      .ice {
+        font-family: "Luckiest Guy", sans-serif;
+        font-weight: 400;
+        text-transform: uppercase;
+        line-height: 0.95;
+        background-image: var(--veines), linear-gradient(180deg, #cfe6ff 0%, #6fa6ea 38%, #2a5bc2 70%, #1b46a3 100%);
+        background-size: 90mm 90mm, 100% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        -webkit-text-stroke: 0.6mm var(--bleu-nuit);
+        filter: drop-shadow(0 1.2mm 0 #0e2a66) drop-shadow(0 3mm 3mm rgba(18, 48, 111, 0.3));
       }
       .title {
-        font-family: "Anton", sans-serif;
-        text-transform: uppercase;
-        font-weight: 400;
-        font-size: 40mm;
-        line-height: 0.88;
-        margin: 12mm 0 0;
-        letter-spacing: 0.005em;
+        font-size: 58mm;
+        margin: 10mm 0 0;
+        letter-spacing: 0.01em;
       }
-      .title span {
-        color: var(--or);
+      .icicles {
+        height: 9mm;
+        width: 236mm;
+        margin-top: -1.5mm;
+        background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='16' viewBox='0 0 120 16'><g fill='%232a5bc2' stroke='%2312306f' stroke-width='0.8'><path d='M4 0 L8 0 L6 12Z'/><path d='M14 0 L20 0 L17 7Z'/><path d='M27 0 L32 0 L29.5 15Z'/><path d='M41 0 L45 0 L43 6Z'/><path d='M55 0 L61 0 L58 11Z'/><path d='M70 0 L74 0 L72 5Z'/><path d='M82 0 L88 0 L85 14Z'/><path d='M97 0 L101 0 L99 8Z'/><path d='M108 0 L114 0 L111 10Z'/></g></svg>") repeat-x 0 0 / 68mm 9mm;
+      }
+      .question {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 21mm;
+        line-height: 0.95;
+        letter-spacing: 0.02em;
+        color: var(--bleu);
+        margin: 8mm 0 0;
+        text-shadow: 0 0.5mm 0 rgba(255, 255, 255, 0.7);
       }
       .sub {
-        font-size: 9.5mm;
+        font-size: 8.5mm;
         font-weight: 700;
-        line-height: 1.15;
-        margin: 7mm 0 0;
-        max-width: 200mm;
+        line-height: 1.2;
+        margin: 4mm 0 0;
+        max-width: 230mm;
       }
       .row {
         display: grid;
-        grid-template-columns: 112mm 1fr;
-        gap: 14mm;
+        grid-template-columns: 128mm 1fr;
+        gap: 12mm;
         align-items: center;
-        margin-top: 11mm;
+        margin-top: 12mm;
+      }
+      .ice-block {
+        border-radius: 7mm 5mm 8mm 4mm;
+        background-color: #9fc4ee;
+        background-image: var(--veines), linear-gradient(160deg, rgba(214, 234, 255, 0.95) 0%, rgba(150, 192, 240, 0.92) 45%, rgba(116, 166, 228, 0.92) 100%);
+        background-size: 110mm 110mm, 100% 100%;
+        border: 0.7mm solid rgba(255, 255, 255, 0.8);
+        box-shadow: inset 0 0 8mm rgba(255, 255, 255, 0.75), 0 4mm 9mm rgba(18, 48, 111, 0.25);
       }
       .qr-card {
         position: relative;
-        width: 112mm;
-        height: 112mm;
-        padding: 7mm;
-        border-radius: 9mm;
+        width: 128mm;
+        height: 128mm;
+        padding: 5mm;
+        transform: rotate(-2deg);
+      }
+      .qr-paper {
+        width: 118mm;
+        height: 118mm;
+        padding: 4mm;
+        border-radius: 5mm;
         background: #fff;
-        box-shadow: 0 0 0 2.5mm var(--or), 0 6mm 0 2.5mm rgba(0, 0, 0, 0.25);
-        transform: rotate(-3deg);
       }
       #qr,
-      #qr svg,
       #qr canvas {
-        width: 98mm !important;
-        height: 98mm !important;
+        width: 110mm !important;
+        height: 110mm !important;
         display: block;
       }
       .scan {
         position: absolute;
         left: 50%;
         bottom: -7mm;
-        transform: translateX(-50%) rotate(3deg);
-        padding: 2.2mm 7mm;
+        transform: translateX(-50%) rotate(2deg);
+        padding: 1.5mm 7mm;
         border-radius: 99px;
-        background: var(--or);
-        color: var(--nuit);
-        font-family: "Anton", sans-serif;
-        font-size: 8mm;
+        background: var(--bleu);
+        border: 0.6mm solid #fff;
+        color: #fff;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 10mm;
+        letter-spacing: 0.06em;
         white-space: nowrap;
       }
       .steps {
@@ -149,16 +182,17 @@
         margin: 0;
         padding: 0;
         display: grid;
-        gap: 8mm;
+        gap: 7mm;
       }
       .steps li {
         display: grid;
         grid-template-columns: 15mm 1fr;
         gap: 5mm;
         align-items: center;
-        font-size: 9.5mm;
-        font-weight: 800;
-        line-height: 1.05;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 13mm;
+        line-height: 0.95;
+        color: var(--bleu);
       }
       .steps b {
         display: grid;
@@ -166,60 +200,77 @@
         width: 15mm;
         height: 15mm;
         border-radius: 50%;
-        background: var(--royal);
-        border: 0.8mm solid var(--glacier);
-        font-family: "Anton", sans-serif;
+        background: var(--bleu);
+        border: 0.6mm solid #fff;
+        color: #fff;
+        font-family: "Luckiest Guy", sans-serif;
         font-weight: 400;
         font-size: 8mm;
+        padding-top: 1mm;
       }
       .steps small {
         display: block;
-        font-weight: 500;
-        font-size: 6mm;
-        color: var(--glacier);
+        font-family: "Barlow", sans-serif;
+        font-weight: 700;
+        font-size: 5.6mm;
+        color: var(--bleu-nuit);
         margin-top: 1mm;
+        line-height: 1.15;
       }
       .bonus {
         position: absolute;
         left: 22mm;
         right: 22mm;
-        bottom: 24mm;
-        display: flex;
+        bottom: 22mm;
+        display: grid;
+        grid-template-columns: 1fr auto;
         align-items: center;
         gap: 8mm;
-        padding: 7mm 9mm;
-        border-radius: 7mm;
-        background: var(--or);
-        color: var(--nuit);
+        padding: 8mm 10mm;
       }
-      .bonus svg {
-        flex: none;
-        width: 30mm;
-        height: 30mm;
+      .bonus .kicker {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 7.5mm;
+        letter-spacing: 0.22em;
+        color: var(--bleu);
       }
       .bonus h2 {
-        font-family: "Anton", sans-serif;
-        font-weight: 400;
-        text-transform: uppercase;
-        font-size: 13mm;
-        line-height: 0.95;
-        margin: 0;
+        font-size: 17mm;
+        margin: 1mm 0 0;
       }
       .bonus p {
         margin: 2mm 0 0;
-        font-size: 6.4mm;
-        font-weight: 700;
+        font-size: 6mm;
+        font-weight: 800;
+      }
+      .bubble {
+        display: grid;
+        place-items: center;
+        width: 34mm;
+        height: 34mm;
+        border-radius: 50%;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 11mm;
+        color: #fff;
+        background-image: var(--veines), radial-gradient(circle at 35% 30%, #6ea3ea, #1f4aa8 70%);
+        background-size: 60mm 60mm, 100% 100%;
+        border: 0.7mm solid rgba(255, 255, 255, 0.85);
+        text-shadow: 0 0.6mm 0 var(--bleu-nuit);
+        transform: rotate(-8deg);
+        text-align: center;
+        line-height: 0.9;
       }
       .foot {
         position: absolute;
         left: 22mm;
         right: 22mm;
-        bottom: 9mm;
+        bottom: 8mm;
         display: flex;
         justify-content: space-between;
-        font-size: 6mm;
-        font-weight: 700;
-        color: var(--nuit);
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 8mm;
+        letter-spacing: 0.06em;
+        color: var(--bleu-nuit);
       }
       @media screen {
         body {
@@ -237,8 +288,8 @@
           padding: 12px 22px;
           border: 0;
           border-radius: 12px;
-          background: var(--or);
-          color: var(--nuit);
+          background: #a9cdf2;
+          color: #12306f;
           font-weight: 800;
           font-size: 16px;
           cursor: pointer;
@@ -247,6 +298,7 @@
       @media print {
         body {
           background: none;
+          padding: 0;
         }
         .actions {
           display: none;
@@ -258,96 +310,82 @@
     <div class="actions"><button onclick="window.print()">Imprimer en A3</button></div>
 
     <article class="poster">
-      <svg class="tracks" viewBox="0 0 297 420" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M250 -10 C 180 90, 290 150, 190 240 S 120 360, 40 430" fill="none" stroke="#fff" stroke-width="1.2" />
-        <path d="M258 -10 C 188 90, 298 150, 198 240 S 128 360, 48 430" fill="none" stroke="#fff" stroke-width="1.2" />
-      </svg>
-      <svg class="peaks" viewBox="0 0 297 120" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 70 L38 38 L58 52 L96 14 L132 48 L160 30 L205 68 L240 34 L297 62 L297 120 L0 120Z" fill="#2456a8" opacity="0.55" />
-        <path d="M0 92 L52 58 L84 78 L128 44 L170 80 L214 56 L258 82 L297 70 L297 120 L0 120Z" fill="#f4f8ff" />
-        <path d="M128 44 L116 53 L124 52 L130 58 L136 51 L142 54Z M52 58 L44 64 L51 63 L56 68 L60 63Z M214 56 L205 63 L212 62 L217 67 L222 62Z" fill="#a9c1ec" />
+      <svg class="peaks" viewBox="0 0 297 90" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="fondu" x1="0" y1="0" x2="0" y2="1"><stop offset="0.25" stop-color="#ffffff" stop-opacity="0.75" /><stop offset="1" stop-color="#ffffff" stop-opacity="0" /></linearGradient></defs><path d="M0 60 L30 34 L48 46 L86 10 L118 40 L150 22 L190 52 L232 18 L268 44 L297 30 L297 90 L0 90Z" fill="url(#fondu)" />
+        <path d="M86 10 L76 20 L84 19 L90 25 L96 18 L104 22Z M232 18 L222 28 L230 27 L236 33 L241 26 L248 30Z" fill="#a9b8cc" />
       </svg>
 
       <div class="inner">
         <div class="top">
           <div class="wordmark">Slide Session</div>
-          <div class="tag">PETIT-DÉJ DE L'ASSO</div>
+          <div class="tag">LIVRÉ EN SALLE</div>
         </div>
 
-        <h1 class="title">Pas le temps<br />de passer<br /><span>au stand ?</span></h1>
-        <p class="sub">Commandez votre petit-déj depuis votre téléphone, on vous le livre en salle.</p>
+        <h1 class="ice title">Petit déj</h1>
+        <div class="icicles" aria-hidden="true"></div>
+
+        <p class="question">Pas le temps de passer au stand ?</p>
+        <p class="sub">Commandez depuis votre téléphone, on vous l'apporte dans votre salle.</p>
 
         <div class="row">
-          <div class="qr-card">
-            <div id="qr"></div>
+          <div class="qr-card ice-block">
+            <div class="qr-paper"><div id="qr"></div></div>
             <div class="scan">SCANNEZ-MOI</div>
           </div>
           <ol class="steps">
             <li><b>1</b><span>Scannez<small>Le menu s'ouvre</small></span></li>
-            <li><b>2</b><span>Choisissez<small>Viennoiseries, boissons, formules</small></span></li>
+            <li><b>2</b><span>Choisissez<small>Tasty Crousty, crêpes, cookies, boissons</small></span></li>
             <li><b>3</b><span>Indiquez votre salle<small>On vous l'apporte en cours</small></span></li>
           </ol>
         </div>
       </div>
 
-      <div class="bonus">
-        <svg viewBox="0 0 100 100" aria-hidden="true">
-          <circle cx="50" cy="50" r="48" fill="#0e1a44" />
-          <path d="M50 50L50 6A44 44 0 0 1 81 19Z" fill="#2456a8" />
-          <path d="M50 50L81 19A44 44 0 0 1 94 50Z" fill="#fff" />
-          <path d="M50 50L94 50A44 44 0 0 1 81 81Z" fill="#2456a8" />
-          <path d="M50 50L81 81A44 44 0 0 1 50 94Z" fill="#fff" />
-          <path d="M50 50L50 94A44 44 0 0 1 19 81Z" fill="#2456a8" />
-          <path d="M50 50L19 81A44 44 0 0 1 6 50Z" fill="#fff" />
-          <path d="M50 50L6 50A44 44 0 0 1 19 19Z" fill="#2456a8" />
-          <path d="M50 50L19 19A44 44 0 0 1 50 6Z" fill="#fff" />
-          <circle cx="50" cy="50" r="11" fill="#f5b83d" stroke="#0e1a44" stroke-width="3" />
-          <path d="M42 -2 L58 -2 L50 14Z" fill="#f5b83d" stroke="#0e1a44" stroke-width="3" />
-        </svg>
+      <div class="bonus ice-block">
         <div>
-          <h2>Une roulette à la clé</h2>
-          <p>Après votre commande, tentez de gagner un croissant, un café ou une formule.</p>
+          <div class="kicker">APRÈS VOTRE COMMANDE</div>
+          <h2 class="ice">Tournez la roulette</h2>
+          <p>Gagnez un cookie, un soda… ou un Tasty Crousty.</p>
         </div>
+        <div class="bubble">À<br />GAGNER</div>
       </div>
-      <div class="foot"><span>Insta @slide.session</span><span>Paiement à la livraison</span></div>
+      <div class="foot"><span>INSTA @SLIDE.SESSION</span><span>PAIEMENT À LA LIVRAISON</span></div>
     </article>
 
     <script src="assets/config.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
     <script>
-      // Petit croissant dessiné au centre du QR code
-      const croissant =
+      // Flocon dessiné au centre du QR code
+      const flocon =
         "data:image/svg+xml;utf8," +
         encodeURIComponent(
           `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="48" fill="#f5b83d"/>
-            <g fill="#0e1a44">
-              <path d="M18 60 C16 46 26 38 34 42 L40 64 C30 70 20 68 18 60Z"/>
-              <path d="M82 60 C84 46 74 38 66 42 L60 64 C70 70 80 68 82 60Z"/>
-              <path d="M34 40 C38 30 46 28 50 28 C54 28 62 30 66 40 L58 66 C54 68 46 68 42 66Z"/>
+            <circle cx="50" cy="50" r="48" fill="#1f4aa8"/>
+            <g stroke="#ffffff" stroke-width="6" stroke-linecap="round" fill="none">
+              ${[0, 60, 120]
+                .map(
+                  (a) => `<g transform="rotate(${a} 50 50)">
+                    <path d="M50 16 V84"/>
+                    <path d="M50 28 L40 20 M50 28 L60 20 M50 72 L40 80 M50 72 L60 80"/>
+                  </g>`
+                )
+                .join("")}
             </g>
-            <g stroke="#f5b83d" stroke-width="3" fill="none" stroke-linecap="round">
-              <path d="M43 36 L46 62"/><path d="M57 36 L54 62"/>
-              <path d="M30 48 L36 62"/><path d="M70 48 L64 62"/>
-            </g>
+            <circle cx="50" cy="50" r="7" fill="#a9cdf2"/>
           </svg>`
         );
       const qr = new QRCodeStyling({
-        // Image de 1480 px affichée sur 98 mm : ~380 ppp, net à l'impression
+        // Image de 1480 px affichée sur 94 mm : ~400 ppp, net à l'impression
         width: 1480,
         height: 1480,
         type: "canvas",
         data: window.SS_CONFIG.urlSite,
         margin: 0,
         qrOptions: { errorCorrectionLevel: "H" },
-        image: croissant,
-        imageOptions: { margin: 6, imageSize: 0.32, hideBackgroundDots: true },
-        dotsOptions: {
-          type: "rounded",
-          color: "#16306e",
-        },
-        cornersSquareOptions: { type: "extra-rounded", color: "#0e1a44" },
-        cornersDotOptions: { type: "dot", color: "#2456a8" },
+        image: flocon,
+        imageOptions: { margin: 8, imageSize: 0.3, hideBackgroundDots: true },
+        dotsOptions: { type: "rounded", color: "#12306f" },
+        cornersSquareOptions: { type: "extra-rounded", color: "#1f4aa8" },
+        cornersDotOptions: { type: "dot", color: "#12306f" },
         backgroundOptions: { color: "#ffffff" },
       });
       qr.append(document.getElementById("qr"));
