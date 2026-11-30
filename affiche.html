@@ -67,14 +67,13 @@
         justify-content: space-between;
         align-items: flex-start;
       }
-      .wordmark {
-        font-family: "Kaushan Script", cursive;
-        color: var(--or);
-        font-size: 22mm;
-        line-height: 0.9;
-        transform: rotate(-7deg);
-        transform-origin: left bottom;
-        text-shadow: 0.9mm 0.9mm 0 var(--or-ombre), -0.4mm -0.4mm 0 var(--or-ombre), 0.4mm -0.4mm 0 var(--or-ombre), -0.4mm 0.4mm 0 var(--or-ombre);
+      /* Logo Slide Session redessiné en vectoriel (net à toutes les tailles) */
+      .logo {
+        display: block;
+        width: 84mm;
+        height: auto;
+        margin: -4mm 0 0 -3mm;
+        filter: drop-shadow(0 2mm 3mm rgba(18, 48, 111, 0.3));
       }
       .tag {
         margin-top: 3mm;
@@ -307,7 +306,20 @@
     </style>
   </head>
   <body>
-    <div class="actions"><button onclick="window.print()">Imprimer en A3</button></div>
+    <div class="actions">
+      <button onclick="window.print()" id="printBtn">Imprimer en A3</button>
+      <a id="formatLink" href="?a4">Version A4</a>
+    </div>
+    <script>
+      // affiche.html?a4 : même affiche réduite au format A4 (mêmes proportions que l'A3)
+      if (new URLSearchParams(location.search).has("a4")) {
+        const st = document.createElement("style");
+        st.textContent = "@page { size: 210mm 297mm; margin: 0; } .poster { zoom: 0.70707; }";
+        document.head.appendChild(st);
+        document.getElementById("printBtn").textContent = "Imprimer en A4";
+        Object.assign(document.getElementById("formatLink"), { href: "?", textContent: "Version A3" });
+      }
+    </script>
 
     <article class="poster">
       <svg class="peaks" viewBox="0 0 297 90" preserveAspectRatio="none" aria-hidden="true">
@@ -317,7 +329,17 @@
 
       <div class="inner">
         <div class="top">
-          <div class="wordmark">Slide Session</div>
+          <svg class="logo" viewBox="95 140 485 375" role="img" aria-label="Slide Session">
+            <g fill="#1a3452" stroke="#1a3452" stroke-width="12" stroke-linejoin="round" transform="translate(7 9)">
+              <path d="M118 474 C150 412 236 398 332 388 C432 378 500 372 526 334 C536 318 540 306 544 296 C566 360 532 418 430 430 C310 444 206 452 118 474 Z" />
+              <text text-anchor="middle" transform="translate(336 346) rotate(-6) skewX(-12) scale(0.86 1)" font-family="Kaushan Script" font-size="228">Slide</text>
+            </g>
+            <g fill="#f2b045" stroke="#fbf4e2" stroke-width="12" stroke-linejoin="round" paint-order="stroke">
+              <path d="M118 474 C150 412 236 398 332 388 C432 378 500 372 526 334 C536 318 540 306 544 296 C566 360 532 418 430 430 C310 444 206 452 118 474 Z" />
+              <text text-anchor="middle" transform="translate(336 346) rotate(-6) skewX(-12) scale(0.86 1)" font-family="Kaushan Script" font-size="228">Slide</text>
+            </g>
+            <text text-anchor="middle" transform="translate(320 446) rotate(-8) skewX(-6)" font-family="Luckiest Guy" font-size="78" letter-spacing="2" fill="#fbf4e2" stroke="#1a3452" stroke-width="8" stroke-linejoin="round" paint-order="stroke">SESSION</text>
+          </svg>
           <div class="tag">LIVRÉ EN SALLE</div>
         </div>
 
