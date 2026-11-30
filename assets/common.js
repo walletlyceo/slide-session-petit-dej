@@ -31,12 +31,25 @@
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
-  // Code de commande court et lisible : ex. K7QM
+  // N° de commande unique : heure de la commande + 4 caractères aléatoires, ex. 0912-K7QM.
+  // Deux clients n'ont le même numéro que s'ils commandent dans la même minute ET tirent
+  // les mêmes 4 caractères (1 chance sur 923 521) ; le mail donne en plus la date.
+  // Le téléphone garde ses derniers numéros pour ne jamais en redonner un.
   function newOrderId() {
-    const alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-    const bytes = new Uint8Array(4);
-    crypto.getRandomValues(bytes);
-    return Array.from(bytes, (b) => alphabet[b % alphabet.length]).join("");
+    const alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // sans 0/O, 1/I/L : lisible à voix haute
+    const deja = store.get("ss_numeros", []);
+    let id;
+    do {
+      let code = "";
+      while (code.length < 4) {
+        const b = crypto.getRandomValues(new Uint8Array(1))[0];
+        if (b < 248) code += alphabet[b % alphabet.length]; // 248 = 8 × 31 : tirage sans biais
+      }
+      const d = new Date();
+      id = String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0") + "-" + code;
+    } while (deja.includes(id));
+    store.set("ss_numeros", deja.concat(id).slice(-50));
+    return id;
   }
 
   function allItems() {

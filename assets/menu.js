@@ -315,6 +315,10 @@
     if (form._honey.value) return; // robot
     if (!C.commandesOuvertes || count() === 0) return;
     if (!validate()) return;
+    // un double appui ne crée jamais deux commandes
+    if (form.dataset.envoye) return;
+    form.dataset.envoye = "1";
+    $("#submitBtn").disabled = true;
 
     const client = {
       prenom: form.prenom.value.trim(),
@@ -331,14 +335,18 @@
       total: total(),
       date: new Date().toISOString(),
     };
-    const heure = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    const maintenant = new Date();
+    const heure =
+      maintenant.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) +
+      " à " +
+      maintenant.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
 
     // Le mail part en arrière-plan depuis la page de confirmation : le client n'attend pas.
     mettreEnFile("commande-" + order.id, {
       _subject: `🥐 Commande ${order.id} · Salle ${order.salle} · ${order.prenom}`,
       ...(order.mail ? { _replyto: order.mail } : {}),
       "N° commande": order.id,
-      "Heure": heure,
+      "Date": heure,
       "Salle": order.salle + (order.pole ? " (" + order.pole + ")" : ""),
       "Prénom": order.prenom,
       "Téléphone": order.tel,
@@ -351,6 +359,12 @@
     store.set("ss_derniere_commande", order);
     store.remove(CART_KEY);
     location.href = "merci.html?c=" + order.id;
+  });
+
+  // Retour arrière depuis la confirmation : la page revient du cache avec l'ancien panier.
+  // On la recharge pour repartir d'un panier vide et d'un nouveau bon de commande.
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) location.reload();
   });
 
   renderMenu();

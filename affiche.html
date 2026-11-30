@@ -67,13 +67,15 @@
         justify-content: space-between;
         align-items: flex-start;
       }
-      /* Logo Slide Session redessiné en vectoriel (net à toutes les tailles) */
+      /* Logo Slide Session (photo de profil Instagram, en rond) */
       .logo {
         display: block;
-        width: 84mm;
-        height: auto;
-        margin: -4mm 0 0 -3mm;
-        filter: drop-shadow(0 2mm 3mm rgba(18, 48, 111, 0.3));
+        width: 52mm;
+        height: 52mm;
+        border-radius: 50%;
+        border: 1.2mm solid #fff;
+        box-shadow: 0 1.2mm 0 var(--bleu-nuit), 0 3mm 6mm rgba(18, 48, 111, 0.3);
+        transform: rotate(-4deg);
       }
       .tag {
         margin-top: 3mm;
@@ -329,17 +331,7 @@
 
       <div class="inner">
         <div class="top">
-          <svg class="logo" viewBox="95 140 485 375" role="img" aria-label="Slide Session">
-            <g fill="#1a3452" stroke="#1a3452" stroke-width="12" stroke-linejoin="round" transform="translate(7 9)">
-              <path d="M118 474 C150 412 236 398 332 388 C432 378 500 372 526 334 C536 318 540 306 544 296 C566 360 532 418 430 430 C310 444 206 452 118 474 Z" />
-              <text text-anchor="middle" transform="translate(336 346) rotate(-6) skewX(-12) scale(0.86 1)" font-family="Kaushan Script" font-size="228">Slide</text>
-            </g>
-            <g fill="#f2b045" stroke="#fbf4e2" stroke-width="12" stroke-linejoin="round" paint-order="stroke">
-              <path d="M118 474 C150 412 236 398 332 388 C432 378 500 372 526 334 C536 318 540 306 544 296 C566 360 532 418 430 430 C310 444 206 452 118 474 Z" />
-              <text text-anchor="middle" transform="translate(336 346) rotate(-6) skewX(-12) scale(0.86 1)" font-family="Kaushan Script" font-size="228">Slide</text>
-            </g>
-            <text text-anchor="middle" transform="translate(320 446) rotate(-8) skewX(-6)" font-family="Luckiest Guy" font-size="78" letter-spacing="2" fill="#fbf4e2" stroke="#1a3452" stroke-width="8" stroke-linejoin="round" paint-order="stroke">SESSION</text>
-          </svg>
+          <img class="logo" src="assets/img/logo-slide-session-rond.png" alt="Slide Session" />
         </div>
 
         <h1 class="ice title">Petit déj</h1>
