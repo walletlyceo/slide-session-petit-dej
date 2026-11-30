@@ -81,7 +81,8 @@ window.SS_CONFIG = {
   // ---------------------------------------------------------------
   // ROULETTE
   // "poids" = chance de tomber sur la case. Si le total fait 100,
-  // le poids est directement un pourcentage. Exemple : poids 12 = 12 %.
+  // le poids est directement un pourcentage. Exemple : poids 12 = 12 %,
+  // poids 0.01 = 0,01 % = 1 chance sur 10 000.
   // gagnant: false = case perdante (aucun mail n'est envoyé).
   // Les cases s'affichent sur la roue dans cet ordre.
   // ---------------------------------------------------------------
@@ -93,8 +94,9 @@ window.SS_CONFIG = {
       { label: "Raté", poids: 22, gagnant: false },
       { label: "Brownie", poids: 10, gagnant: true },
       { label: "Soda", poids: 12, gagnant: true },
-      { label: "Raté", poids: 24, gagnant: false },
+      { label: "Raté", poids: 23.99, gagnant: false },
       { label: "Crêpe", poids: 6, gagnant: true },
+      { label: "Tasty Crousty", poids: 0.01, gagnant: true }, // 0,01 % = 1 chance sur 10 000
     ],
   },
 };
