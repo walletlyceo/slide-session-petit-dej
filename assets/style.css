@@ -99,18 +99,17 @@ button {
   font-size: 34px;
   line-height: 1;
   display: inline-block;
-  transform: rotate(-6deg);
+  min-height: 77px;
   text-decoration: none;
   text-shadow: 2px 2px 0 var(--or-ombre), -1px -1px 0 var(--or-ombre), 1px -1px 0 var(--or-ombre), -1px 1px 0 var(--or-ombre), 0 6px 12px rgba(18, 48, 111, 0.25);
 }
 
-.wordmark img {
+.wordmark .logo-ss {
   display: block;
-  width: 58px;
-  height: 58px;
-  border: 2px solid var(--blanc);
-  border-radius: 16px;
-  box-shadow: 0 3px 0 var(--bleu-nuit), 0 8px 16px rgba(18, 48, 111, 0.25);
+  width: 100px;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 4px 6px rgba(18, 48, 111, 0.25));
 }
 
 .wordmark small {

@@ -153,6 +153,10 @@
     });
   }
 
+  // Logo Slide Session (vectoriel, mêmes polices que le site) posé dans chaque .wordmark
+  const LOGO = `<svg class="logo-ss" viewBox="95 140 485 375" role="img" aria-label="Slide Session"><g fill="#1a3452" stroke="#1a3452" stroke-width="12" stroke-linejoin="round" transform="translate(7 9)"><path d="M118 474 C150 412 236 398 332 388 C432 378 500 372 526 334 C536 318 540 306 544 296 C566 360 532 418 430 430 C310 444 206 452 118 474 Z" /><text text-anchor="middle" transform="translate(336 346) rotate(-6) skewX(-12) scale(0.86 1)" font-family="Kaushan Script" font-size="228">Slide</text></g><g fill="#f2b045" stroke="#fbf4e2" stroke-width="12" stroke-linejoin="round" paint-order="stroke"><path d="M118 474 C150 412 236 398 332 388 C432 378 500 372 526 334 C536 318 540 306 544 296 C566 360 532 418 430 430 C310 444 206 452 118 474 Z" /><text text-anchor="middle" transform="translate(336 346) rotate(-6) skewX(-12) scale(0.86 1)" font-family="Kaushan Script" font-size="228">Slide</text></g><text text-anchor="middle" transform="translate(320 446) rotate(-8) skewX(-6)" font-family="Luckiest Guy" font-size="78" letter-spacing="2" fill="#fbf4e2" stroke="#1a3452" stroke-width="8" stroke-linejoin="round" paint-order="stroke">SESSION</text></svg>`;
+  document.querySelectorAll(".wordmark").forEach((a) => (a.innerHTML = LOGO));
+
   // Séquence d'arrivée : jouée une seule fois au chargement
   document.documentElement.classList.add("intro");
   document.addEventListener("DOMContentLoaded", () => splitIce());

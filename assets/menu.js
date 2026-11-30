@@ -25,7 +25,7 @@
   const $ = (s) => document.querySelector(s);
   const menuEl = $("#menu");
 
-  $("#ribbon").textContent = C.commandesOuvertes ? "Livré en salle" : "Commandes fermées";
+  $("#ribbon").textContent = C.commandesOuvertes ? "Livraison en salle" : "Commandes fermées";
   $("#note").textContent = C.afficherPrix ? C.noteLivraison : "";
   if (C.mailObligatoire) $("#mailHint").textContent = "";
   if (C.domaineEcole) $("#mailErr").textContent = "Utilisez une adresse se terminant par " + C.domaineEcole + ".";
